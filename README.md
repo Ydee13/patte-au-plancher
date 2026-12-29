@@ -1,8 +1,8 @@
 # Patte au Plancher
 
-Le jeu : https://angelovds.me/memory-3d/
+Le jeu : https://angelovds.me/patte-au-plancher/
 
-Jeu de course 3D arcade : 4 circuits, loopings, drift, objets, 12 véhicules. Au doigt, au clavier ou à la manette.
+Jeu de course 3D arcade : 4 circuits, loopings, drift, objets, 12 véhicules. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.
 
 | | Téléphone | Clavier | Manette (PS5) |
 |---|---|---|---|
@@ -10,3 +10,9 @@ Jeu de course 3D arcade : 4 circuits, loopings, drift, objets, 12 véhicules. Au
 | Déraper, figure en l'air | Drift | ↓ | R1 |
 | Lancer l'objet | case objet | Espace | L1 |
 | Pause | Pause | Échap | Options |
+
+## En ligne
+
+Jusqu'à 6 joueurs, avec un code ou en partie rapide ; des robots complètent la grille.
+Les comptes et les salons passent par Firebase (Authentication et Realtime Database).
+Les règles de sécurité sont dans `database.rules.json`, à coller dans la console Firebase : Realtime Database, onglet Règles.
