@@ -1,0 +1,42 @@
+/* ---------- Pièges : un par circuit. Tout dépend du temps de course, donc identique pour tous les joueurs en ligne ---------- */
+const HZN={neige:'Stalactites',lagon:'Crabes géants',canyon:'Chutes de pierres',volcan:'Geysers de lave'};let hz=[],hzM=null;
+const hzOk=(s,r)=>{for(let q=s-r;q<=s+r;q+=4)if(!free(q,q)||bobW(q)>.02||wideS(q)>.02)return false;const S=mod(s,L);return S>170&&S<L-70&&!pads.some(p=>abs(near(S,p.s+4))<r+9)&&!boxes.some(b=>{const a=at(S,0);return hypot(b.x-a.x,b.z-a.z)<r+9})};
+const hzSpot=(f,r)=>{for(let d=0;d<L*.12;d+=6)for(const k of[1,-1]){const s=f*L+d*k;if(hzOk(s,r)&&abs(T[floor(mod(s,L)/DS)%N].k)<.016)return mod(s,L)}return null};
+function hazards(){hz=[];hzM=null;const id=M.id,fm=wMat('fan'),zone=[],add=(s,o,ph,per,x)=>{const a=at(s+L,o);hz.push({i:hz.length,s:mod(s,L),o,ph,per,x:a.x,z:a.z,a:a.a,y:roadY(mod(s,L),clamp(o,-9.1,9.1),a.x,a.z),st:0,c:-1,...x})};
+ if(id==='neige')for(const[a,b]of FT.tuns){zone.push(a-16);const n=floor((b-a-26)/9.5);for(let i=0;i<n;i++)add(a+15+i*9.5,[-4.6,1.2,4.9,-1.4,3.1,-5.2,.2][i%7],hash(i,3)*5.4,5.4,{k:.9+hash(i,8)*.35})}
+ else if(id==='lagon')[.21,.44,.86].forEach((f,j)=>{const s=hzSpot(f,16);if(s!==null){zone.push(s-26);for(let i=0;i<2;i++)add(s-6+i*12,0,hash(j,i)*8,7.4+i*.7,{d:i%2?1:-1})}});
+ else if(id==='canyon')[.27,.52,.72].forEach((f,j)=>{const s=hzSpot(f,16);if(s!==null){zone.push(s-26);for(let i=0;i<2;i++)add(s-6+i*13,0,j*1.7+i*2.9,5.8,{d:(i+j)%2?1:-1})}});
+ else[.16,.35,.55,.72].forEach((f,j)=>{const s=hzSpot(f,14);if(s!==null){zone.push(s-24);for(let i=0;i<3;i++)add(s-10+i*10,[-4.6,3.8,-.4][(i+j)%3],i*1.25+j*.8,4.6,{})}});
+ const n=hz.length;if(!n)return;const I=(k,c=n)=>{const m=new THREE.InstancedMesh(wGeo(k),fm,c);m.frustumCulled=false;m.castShadow=k!=='cratere'&&k!=='jet';m.receiveShadow=k!=='jet';m.count=0;world.add(m);return m};
+ hzM={neige:()=>({a:I('stalac')}),lagon:()=>({a:I('crabe'),b:I('pattesA'),c:I('pattesB'),d:I('pince',n*2)}),canyon:()=>({a:I('boulet')}),volcan:()=>({a:I('jet'),b:I('cratere')})}[id]();
+ if(id!=='lagon'){const g=wGeo('cible');hzM.t=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,.35,.06),transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,side:THREE.DoubleSide}),n);hzM.t.frustumCulled=false;hzM.t.count=0;hzM.t.renderOrder=7;world.add(hzM.t)}
+ if(id==='lagon'||id==='canyon'){hzM.s=new THREE.InstancedMesh(aoG.clone(),aoM.clone(),n);hzM.s.frustumCulled=false;hzM.s.count=0;hzM.s.renderOrder=1;world.add(hzM.s)}
+ many(wGeo('panneau'),wMat('prop'),zone.flatMap(s=>[-1,1].map(k=>{const o=k*(inTun(s,14)?10.2:11.2),a=at(s+L,o);return new THREE.Matrix4().makeRotationY(a.a+k*.12).setPosition(a.x,roadY(mod(s,L),o,a.x,a.z),a.z)})),99);
+ for(const h of hz)hzAt(h,0,h)}
+/* état d'un piège à l'instant t : o = position en travers, h = hauteur, on = dangereux, w = alerte 0..1 */
+const HF$=5.6,HG=30;
+function hzAt(h,t,r={}){const u=mod(t+h.ph,h.per),id=M.id;r.u=u;r.cy=floor((t+h.ph)/h.per);r.w=0;r.on=0;r.ho=h.o;r.h=0;
+ if(id==='neige'){const td=Math.sqrt(2*HF$/HG);r.w=ss(1.9,3.1,u)*(u<3.1+td?1:0);if(u<3.1)r.h=HF$;else if(u<3.1+td)r.h=HF$-HG*(u-3.1)**2/2;else if(u<4.75)r.h=-.5;else r.h=99;r.on=u>3.1&&r.h<2.2&&u<4.75?1:0}
+ else if(id==='lagon'){const q=u/h.per,m=q<.42?-1+2*ss(0,.42,q):q<.5?1:q<.92?1-2*ss(.5,.92,q):-1;r.ho=m*7.4*h.d;r.mv=q<.42||q>.5&&q<.92?1:0;r.dir=(q<.5?1:-1)*h.d;r.on=1}
+ else if(id==='canyon'){const q=(u-1.5)/2.9;r.q=q;r.w=u<1.5?ss(.1,.7,u):q<.62?1:0;r.ho=lerp(-17,17,clamp(q,0,1))*h.d;r.on=q>0&&q<1&&abs(r.ho)<10.5?1:0;r.h=q>0&&q<1?0:99}
+ else{r.w=ss(1.2,2.4,u)*(u<2.5?1:0);r.h=u<2.5?0:ss(2.5,2.68,u)*(1-ss(3.7,4.05,u));r.on=r.h>.35?1:0}return r}
+const hzR=()=>({neige:1.75,lagon:2.15,canyon:2.9,volcan:1.95})[M.id],hS={};
+/* les robots voient venir le piège et l'évitent, plus ou moins bien selon la difficulté */
+function hzDodge(c){for(const h of hz){const g=near(h.s,mod(c.s,L));if(g<4||g>30)continue;const e=g/max(12,c.v);hzAt(h,time+e,hS);let on=hS.on;if(!on){hzAt(h,time+e+.25,hS);on=hS.on}if(!on||abs(hS.ho-c.o)>3||hash(c.i*7+h.i,floor(time/4))>[.55,.72,.86][level])continue;const o=hS.ho+(c.o>=hS.ho?4:-4);return clamp(abs(o)>7.2?hS.ho-Math.sign(o-hS.ho)*4:o,-7.2,7.2)}return null}
+function hzStep(){if(!hz.length)return;const id=M.id,R2=hzR()**2,t=time;for(const h of hz){const o0=h.on,h0=h.h,u0=h.u;hzAt(h,t,h);const p=h.ho===h.o?h:at(h.s+L,h.ho),px=p.x,pz=p.z,y=h.ho===h.o?h.y:roadY(h.s,clamp(h.ho,-9.1,9.1),px,pz);h.px=px;h.pz=pz;h.py=y;const nr=(px-cam.position.x)**2+(pz-cam.position.z)**2<8100;
+  if(nr&&state==='race'){
+   if(id==='neige'){if(u0<1.9&&h.u>=1.9)playAt('craque',px,pz,.55);if(h0>-.5&&h.h===-.5){playAt('glace',px,pz,.95);if(hypot(px-me.x,pz-me.z)<16)shake=max(shake,.35);for(let i=0;i<20;i++)spark(px,y+.4,pz,rnd()*14-7,2+rnd()*7,rnd()*14-7,[1.2,2.6,4]);for(let i=0;i<12;i++)emit(px,y+.3,pz,rnd()*9-4.5,1+rnd()*3,rnd()*9-4.5,.6,.45)}if(u0<4.75&&h.u>=4.75)for(let i=0;i<16;i++){emit(px,y+.4+rnd()*1.6,pz,rnd()*8-4,rnd()*4,rnd()*8-4,.10,.9,0);spark(px,y+1,pz,rnd()*8-4,rnd()*5,rnd()*8-4,[1,2.2,3.6])}if(h.w>.3&&u0<3.1&&rnd()<.25)emit(px+rnd()*1.4-.7,y+HF$,pz+rnd()*1.4-.7,0,-2,0,.08,.8,0)}
+   else if(id==='canyon'){if(h.q>0&&h.q<1){if(rnd()<.7)emit(px+rnd()*1.6-.8,y+.2,pz+rnd()*1.6-.8,rnd()*3-1.5,1+rnd()*2.5,rnd()*3-1.5,.55,.45,2.4)}if(u0<.3&&h.u>=.3)playAt('roche',px,pz,.9)}
+   else if(id==='volcan'){if(h.w>.1&&rnd()<.35)spark(px+rnd()*1.6-.8,y+.2,pz+rnd()*1.6-.8,rnd()*2-1,2+rnd()*4,rnd()*2-1,[5,1.6,.2]);if(!o0&&h.on){playAt('lave',px,pz,.9);if(hypot(px-me.x,pz-me.z)<14)shake=max(shake,.3)}if(h.on)for(let i=0;i<2;i++)spark(px,y+4.4,pz,rnd()*9-4.5,3+rnd()*5,rnd()*9-4.5,[5,1.8+rnd(),.2])}
+   else if(h.mv&&rnd()<.06)playAt('pince',px,pz,.35)}
+  if(h.on&&(state==='race'||state==='end'))for(const c of cars)if((c.x-px)**2+(c.z-pz)**2<R2&&c.y-y<(id==='volcan'?4.5:1.9)&&!c.loop&&c.inv<=0&&!c.done){hit(c);if(c===me&&c.spT>0)say({neige:'Aïe, la glace !',lagon:'Pincé !',canyon:'Écrasé !',volcan:'Ça brûle !'}[id],'',800)}}}
+const hD=new THREE.Object3D(),hA=new THREE.Object3D(),hQ=new THREE.Matrix4();
+function hzShow(){if(!hzM)return;const id=M.id,t=time,x=cam.position.x,z=cam.position.z;let n=0,k=0,d=0,c=0;const sh=(x,y,z,a,w,l)=>{hA.position.set(x,y+.05,z);hA.rotation.set(0,a,0);hA.scale.set(w,1,l);hA.updateMatrix();hzM.s.setMatrixAt(n,hA.matrix)};const put=(m,i)=>{hD.updateMatrix();m.setMatrixAt(i,hD.matrix)};
+ for(const h of hz){if(state==='home'||state==='shop'||state==='grid')hzAt(h,t,h);const p=h.ho===h.o?h:at(h.s+L,h.ho);if((p.x-x)**2+(p.z-z)**2>26000)continue;const y=h.ho===h.o?h.y:roadY(h.s,clamp(h.ho,-9.1,9.1),p.x,p.z);hD.rotation.set(0,h.a+h.i,0);hD.scale.setScalar(1);
+  if(id==='neige'){if(h.h<50){const s=(h.u<.9?ss(0,.9,h.u):1)*h.k,sh=h.w&&h.h===HF$?h.w*.09:0;hD.position.set(p.x+sin(t*57+h.i)*sh,y+h.h+(h.h===HF$?(1-s/h.k)*3.6:0),p.z+cos(t*49)*sh);hD.scale.setScalar(max(.01,s));if(h.h===-.5)hD.rotation.z=.10*sin(h.i*3);put(hzM.a,n++)}}
+  else if(id==='lagon'){sh(p.x,y,p.z,h.a,1.15,.42);const w=h.mv?t*15+h.i:0,b=h.mv?abs(sin(w))*.10:sin(t*3+h.i)*.03;hD.rotation.set(0,h.a+PI,h.mv?sin(w)*.05:0);hD.position.set(p.x,y+.05+b,p.z);hD.scale.setScalar(1.12);put(hzM.a,n);const m0=hD.matrix.clone();for(const[g,q]of[['b',0],['c',PI]]){hD.position.y=y+.04+max(0,sin(w+q))*.22*h.mv;hD.rotation.set(0,h.a+PI,sin(w+q)*.09*h.mv);put(hzM[g],n)}
+   for(const s of[-1,1]){hA.position.set(s*.72,.80,.42);hA.rotation.set(0,s<0?PI:0,.18+.30*sin(t*5+h.i+s)*(h.mv?1:1.6));hA.scale.set(1,1,s<0?-1:1);hA.updateMatrix();hzM.d.setMatrixAt(c++,hQ.multiplyMatrices(m0,hA.matrix))}n++}
+  else if(id==='canyon'){if(h.h<50){sh(p.x,y,p.z,h.a,1.4,.8);const bn=abs(sin(h.q*9))*.5*(1-h.q);hD.position.set(p.x,y+1.95+bn,p.z);hD.rotation.order='YXZ';hD.rotation.set(0,h.a,-h.ho/2.1);hD.scale.setScalar(1.35);put(hzM.a,n++);hD.rotation.order='XYZ'}}
+  else{hD.position.set(p.x,y,p.z);put(hzM.b,k++);if(h.h>.02){hD.rotation.y=t*5;hD.scale.set(.9+.12*sin(t*21+h.i),h.h*(5.2+.4*sin(t*17)),.9+.12*sin(t*21+h.i));put(hzM.a,n++)}}
+  if(hzM.t&&h.w>.02){const o=id==='canyon'?0:h.o,q=id==='canyon'?at(h.s+L,o):p;const f=1.05+.10*sin(t*13);for(const oo of id==='canyon'?[0]:[0]){hD.position.set(q.x,(id==='canyon'?roadY(h.s,0,q.x,q.z):y)+.06,q.z);hD.rotation.set(0,t*1.6,0);hD.scale.setScalar(h.w*f*(id==='canyon'?1.35:1.15));put(hzM.t,d++)}}}
+ const S=(m,c)=>{if(m){m.count=c;m.visible=c>0;m.instanceMatrix.needsUpdate=true}};S(hzM.a,n);if(id==='lagon'){S(hzM.b,n);S(hzM.c,n);S(hzM.d,c)}if(id==='volcan')S(hzM.b,k);S(hzM.t,d);S(hzM.s,n)}
