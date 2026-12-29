@@ -94,7 +94,7 @@ h1,h2{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size
 #tb .n{display:flex;align-items:center;gap:9px}#tb .r{text-align:right}
 #tb .me td{background:var(--or);color:#221503;border-color:transparent}
 #tb .me td:first-child{border-radius:12px 0 0 12px}#tb .me td:last-child{border-radius:0 12px 12px 0}
-#load{position:fixed;inset:0;background:var(--night);display:grid;place-items:center;font-size:22px;transition:opacity .4s}
+#load{text-align:center;padding:0 24px;position:fixed;inset:0;background:var(--night);display:grid;place-items:center;font-size:22px;transition:opacity .4s}
 #tools button{min-width:72px}
 #ki i{display:contents}#ki kbd,#keys{display:none}
 kbd{display:inline-block;min-width:26px;padding:2px 7px 4px;margin-right:4px;border-radius:7px;background:linear-gradient(#fdfdff,#cfd6e6);color:#1b2440;font:800 13px/1.35 Inter,system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #7d889f,0 3px 5px rgba(0,0,0,.4);text-shadow:none}
@@ -189,6 +189,11 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
  <div class="btns"><button class="alt" id="menu">Menu</button><button class="go" id="again">Rejouer</button></div>
 </section>
 <div id="load">Chargement du circuit…</div>
+<script>
+// message clair si la 3D ou un fichier ne se charge pas
+addEventListener('error',e=>{if(window.game)return;const l=document.getElementById('load'),f=e.target&&e.target.src;let g=false;try{const c=document.createElement('canvas');g=!!c.getContext('webgl2')}catch(x){}
+ if(f&&e.target.tagName!=='SCRIPT')return;l.textContent=f?'Un fichier du jeu n’a pas pu se charger ('+f.split('/').pop()+'). Vérifie ta connexion et recharge la page.':!g?'Ce navigateur n’arrive pas à afficher la 3D. Essaie avec Chrome ou Edge à jour.':'Le jeu n’a pas pu démarrer. Recharge la page.'},true);
+</script>
 <script src="cars.js"></script>
 <script src="world.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
