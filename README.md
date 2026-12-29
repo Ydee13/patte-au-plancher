@@ -1,4 +1,4 @@
-# Rallye des neiges
+# Patte au Plancher
 
 Le jeu : https://angelovds.me/memory-3d/
 
@@ -10,5 +10,3 @@ Jeu de course 3D arcade : 4 circuits, loopings, drift, objets, 12 véhicules. Au
 | Déraper, figure en l'air | Drift | ↓ | R1 |
 | Lancer l'objet | case objet | Espace | L1 |
 | Pause | Pause | Échap | Options |
-
-L'ancien jeu, Memory 3D, est gardé dans la branche `ancien-memory`.
