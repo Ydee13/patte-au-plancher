@@ -42,7 +42,7 @@
             "$i": {
               ".validate": "$i.matches(/^[0-5]$/)",
               "i": { ".validate": "newData.isString() && newData.val().length < 129" },
-              "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+              "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 19" },
               "$x": { ".validate": false }
             }
           },
@@ -53,7 +53,7 @@
             ".write": "auth != null && auth.uid === $u && (!newData.exists() || root.child('rooms/' + $c + '/t').exists())",
             ".validate": "newData.hasChildren(['n', 'c', 'j', 'l'])",
             "n": { ".validate": "newData.isString() && newData.val().length <= 14" },
-            "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+            "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 19" },
             "v": { ".validate": "newData.isString() && newData.val().length < 14" },
             "w": { ".validate": "newData.isString() && newData.val().length < 14" },
             "g": { ".validate": "newData.isString() && newData.val().length < 14" },
