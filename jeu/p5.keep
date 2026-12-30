@@ -1,0 +1,23 @@
+addEventListener('resize',size);
+const look=V(),em=new THREE.Euler(),Fv=V(),Uv=V(),upv=V(),l2=V(),c2=V();let frz=false,lb=0,wet=null;
+function dive(w){if(w===wet)return;wet=w;sky.visible=far$.visible=!w;scene.background=w?new THREE.Color(.012,.12,.18):null;if(w){scene.fog.color.setRGB(.012,.12,.18);scene.fog.density=.017;hemi.intensity=1.5;hemi.color.setRGB(.25,.75,.9);sun.intensity=M.sun[1]*.3}else{scene.fog.color.set(M.fog[0]);scene.fog.density=M.fog[1];hemi.intensity=M.hemi[2];hemi.color.set(M.hemi[0]);sun.intensity=M.sun[1]}mF.uniforms.uw.value=w?1:0}
+function camera(dt,t){const portrait=cam.aspect<.8,P=me.g.position,a=em.setFromQuaternion(me.g.quaternion,'YXZ').y;shake*=exp(-7*dt);
+ if(state==='home'||state==='shop'||state==='end'&&!$('end').hidden){const S=state==='shop';orb+=dt*(S?.45:.12);const b=a+PI+(S?orb:sin(orb)*.75+.35),r=portrait?(S?7.2:8.2):S?6:7;cam.position.set(P.x+sin(b)*r,P.y+(S?2.3:2.1),P.z+cos(b)*r);look.set(P.x,P.y+(portrait?(S?.1:.55):S?.5:.7),P.z);cam.fov=portrait?66:55;snap=true}
+ else{const va=me.v>4?atan2(me.vx,me.vz):a,ta=a+wrap(va-a)*.45;if(snap){camA=ta;snap=false}camA+=wrap(ta-camA)*(1-exp(-6.5*dt));const k=ss(10,54,me.v),r=(portrait?5.7:5.6)+k*.9+(me.boost>0?.35:0),x=P.x-sin(camA)*r,z=P.z-cos(camA)*r;
+  const rs=me.air||me.loop?P.y:gh(me.s-r,me.o,x,z);cam.position.set(x+(noise(t*31,3)-.5)*shake*.5,max(P.y,min(rs+.2,P.y+2))+2.35+(noise(t*27,1)-.5)*(.02*k+shake*.5),z);look.set(P.x+sin(camA)*9,P.y+(portrait?1.45:1.1)+clamp(me.air?me.vy*.1:me.loop?0:gh(me.s+9,me.o,P.x+sin(camA)*9,P.z+cos(camA)*9)-kick(me.s+9,me.o)-gh(me.s,me.o,P.x,P.z)+kick(me.s,me.o),-5,5)*.55,P.z+cos(camA)*9);const fv=(portrait?64:56)+k*11+(me.boost>0?6:0)+(me.loop?6:0);cam.fov+=(fv-cam.fov)*(dt?1-exp(-6*dt):1);
+  lb+=((me.loop?1:0)-lb)*(1-exp(-(me.loop?14:9)*dt));if(lb>.002){Fv.set(0,0,1).applyQuaternion(me.g.quaternion);Uv.set(0,1,0).applyQuaternion(me.g.quaternion);c2.copy(P).addScaledVector(Fv,-r).addScaledVector(Uv,2.7);l2.copy(P).addScaledVector(Fv,7).addScaledVector(Uv,1.9);cam.position.lerp(c2,lb);look.lerp(l2,lb)}}
+ cam.up.copy(upv.set(0,1,0).lerp(Uv,snap?0:lb).normalize());dive(M.lvl!==undefined&&M.id==='lagon'&&cam.position.y<M.lvl-.4);
+ cam.lookAt(look);cam.updateProjectionMatrix();sky.position.copy(cam.position);
+ const f=state==='home'||state==='shop'||!$('end').hidden?4:26,q=SH*2/2048*4,sx=Math.round((P.x+sin(a)*f)/q)*q,sz=Math.round((P.z+cos(a)*f)/q)*q;sun.target.position.set(sx,P.y,sz);sun.position.copy(sun.target.position).addScaledVector(SUN,200)}
+function frame(now){requestAnimationFrame(frame);let dt=min(.1,(now-prev)/1000||0);prev=now;if(document.hidden||busy)return;
+ if(dt>.03)slow++;else slow=max(0,slow-.5);if(slow>50&&pr>.7){pr=max(.7,pr*.8);slow=0;size();if(pr<1.2&&sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map.dispose();sun.shadow.map=null}}
+ if(state==='grid'){count-=dt;const c=Math.ceil(count);if(c<lastC){lastC=c;if(c>0){say(c);beep(440)}else{state='race';say('Partez !');beep(880,.4)}}}
+ const run=state!=='home'&&state!=='shop'&&!frz;acc+=dt;while(acc>=1/60){if(run)step(1/60);acc-=1/60}for(const c of cars)pose(c,run?acc*60:1);
+ const t=now/1000;time$.value=t;spinCoins(t);swim(t);camera(dt,t);pG.attributes.position.needsUpdate=pG.attributes.d.needsUpdate=true;fM.uniforms.c.value.copy(cam.position);
+ if((ht+=dt)>.08&&!$('hud').hidden){ht=0;hud()}engine();for(const c of cars)c.g.visible=c===me||c.g.position.distanceToSquared(cam.position)>(me.loop||lb>.05?30:7);draw(t)}
+size();setLv(save.lv);wear(save.skin);store();pick(MAPS.some(m=>m.id===save.map)?save.map:'neige',()=>requestAnimationFrame(frame));
+window.game={set freeze(v){frz=v},cars,me,key,get T(){return T},get L(){return L},step,begin,order,N,save,pick,shop,get state(){return state},set demo(v){demo=v},get time(){return time},get got(){return got},get rows(){return result},setLv,get busy(){return busy},store};
+}
+</script>
+</body>
+</html>

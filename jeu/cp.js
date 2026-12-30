@@ -1,0 +1,5 @@
+module.exports=async({p,S,run,go})=>{p.on('pageerror',e=>console.log('PE',e.message.slice(0,300)));const W=(+process.env.PT?[390,844]:[844,390]);await p.setViewportSize({width:W[0],height:W[1]});await p.waitForTimeout(1500);await S('cp0.png');await p.evaluate(()=>document.getElementById('bcup').click());await p.waitForTimeout(500);await S('cp1.png');
+await p.evaluate(()=>document.querySelector('#cl button').click());
+for(let i=0;i<3;i++){await p.waitForFunction(()=>game.state=='race',null,{timeout:150000});console.log(i,await p.evaluate(()=>game.save.map+' '+game.cars.map(c=>c.n+'/'+(c.kit||['moi'])[0]).join()));await run(30000);await p.waitForTimeout(2600);await S('cp'+(2+i)+'.png');console.log(await p.evaluate(()=>document.getElementById('end').innerText.replace(/\s+/g,' ')));await p.evaluate(()=>document.getElementById('again').click());await p.waitForTimeout(600)}
+await p.waitForTimeout(3000);console.log(await p.evaluate(()=>[game.state,game.save.map,JSON.stringify(game.save.cup),game.save.coins].join(' ')))
+await p.evaluate(()=>document.getElementById('bcup').click());await p.waitForTimeout(400);await S('cp5.png')}

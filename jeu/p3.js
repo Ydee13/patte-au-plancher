@@ -21,7 +21,7 @@ const SKINS=[{id:'rallye',n:'D’origine',p:0,c:'#e88a05',c2:'#fff',px:0,css:'#e
 {id:'grille',n:'Néon',p:15,c:'#0c0a1e',c2:'#ff2fd0',px:700,r:.2,css:'linear-gradient(#ff2fd0 2px,transparent 2px) 0 0/14px 14px,linear-gradient(90deg,#ff2fd0 2px,transparent 2px) 0 0/14px 14px,#0c0a1e'},
 {id:'or',n:'Or massif',p:0,c:'#ffb52a',c2:'#fff',px:800,m:1,r:.16,e:1.5,css:'linear-gradient(150deg,#fff0b0,#d18a08 50%,#ffe08a)'},
 {id:'holo',n:'Holographique',p:9,c:'#ffffff',c2:'#fff',px:1000,m:.65,r:.18,e:1.4,css:'linear-gradient(110deg,#ff5fa8,#ffd85f,#5fffb0,#5fb0ff,#c05fff)'}];
-const save={coins:100,own:['rallye'],skin:'rallye',map:'neige',lv:1};try{Object.assign(save,JSON.parse(localStorage.getItem('rallye-save')||'{}'))}catch(e){}
+const save={coins:100,own:['rallye'],skin:'rallye',map:'ruines',lv:1};try{Object.assign(save,JSON.parse(localStorage.getItem('rallye-save')||'{}'))}catch(e){}
 let saved=()=>{},fired=()=>{},net$=()=>false;let lc$=save.coins,keep$=()=>save;const store=()=>{if(save.coins!==lc$){lc$=save.coins;save.ut=Date.now()}try{localStorage.setItem('rallye-save',JSON.stringify(keep$()))}catch(e){}for(const e of document.querySelectorAll('.w'))e.textContent=save.coins;saved()};
 const bestOf=()=>{try{return+localStorage.getItem(recKey)||0}catch(e){return 0}};
 const PL=[{n:'Jade',no:'88',c:'#178a55'},{n:'Léo',no:'31',c:'#e4e7ee'},{n:'Malo',no:'7',c:'#2348d8'},{n:'Toi',no:'12',c:'#f59a12',me:1},{n:'Inès',no:'46',c:'#d3262f'},{n:'Sacha',no:'5',c:'#8a3fd0'}];
@@ -268,10 +268,20 @@ let ht=0,lk='',ik;function hud(){const o=order(),p=o.indexOf(me)+1;$('pos').inne
  const q=me.rl>0?'?':me.it;if(q!==ik){ik=q;$('ki').dataset.i=q||'';$('ki').firstElementChild.innerHTML=q==='?'?ROU:q?`<img src="ui/p_${q}.webp" alt="" draggable="false">`:''}$('ki').classList.toggle('has',!!me.it);drawMap()}
 function finish(){state='end';release();{const w=order().indexOf(me)<3;endM=false;play(w?'win':'lose',.85);play('cheer',w?.7:.3);if(w)setTimeout(()=>speak('gagne',me,.9),500);setTimeout(()=>endM=true,w?4200:2600)}const rows=ranks();
  const p=rows.findIndex(r=>r.c===me),mine=rows[p],best=bestOf(),rec=!best||mine.t<best,prize=round5([100,70,50,35,20,10][p]*[.8,1,1.3][level]);say('Arrivée !','',1700);save.coins+=got+prize;
- if(rec)try{localStorage.setItem(recKey,mine.t)}catch(e){}store();$('es').textContent=M.n+' : '+(rec?`nouveau record, ${fmt(mine.t)}`:`${fmt(mine.t)}, record ${fmt(best)}`);
+ if(rec)try{localStorage.setItem(recKey,mine.t)}catch(e){}if(cup)cupAdd(rows);store();$('es').textContent=M.n+' : '+(rec?`nouveau record, ${fmt(mine.t)}`:`${fmt(mine.t)}, record ${fmt(best)}`);
  $('ec').innerHTML=`<i class="coin"></i>+${got} ramassées, +${prize} de prime`;board();
  setTimeout(()=>{if(state==='end'){$('end').hidden=false;$('hud').hidden=$('pad').hidden=$('tools').hidden=$('ki').hidden=true;$('again').focus({preventScroll:true});$('end').scrollTop=0}},1900)}
 function ranks(){const on=net$(),avg=c=>max(.1,c.s/time);return result=cars.map(c=>{const w=on&&!c.done,t=c.done||time+(LAPS*L-c.s)/avg(c),l=[...c.laps];if(l.length<LAPS)l.push((t-l.reduce((a,b)=>a+b,0))/(LAPS-l.length));return{c,t,w,b:min(...l)}}).sort((a,b)=>on&&a.w!==b.w?(a.w?1:-1):a.t-b.t)}
-function board(){const rows=ranks(),p=rows.findIndex(r=>r.c===me);$('et').textContent=p?`${p+1}e place`:'Victoire !';
+function board(){const rows=ranks(),p=rows.findIndex(r=>r.c===me);$('et').textContent=p?`${p+1}e place`:'Victoire !';if(cup)return cupBoard();$('ei').hidden=true;heads('Meilleur tour','Temps');
  $('tb').tBodies[0].innerHTML=rows.map((r,i)=>`<tr class="${r.c.me?'me':''}"><td>${i+1}</td><td><span class="n"><img src="${FACE(r.c.ch0).url}" alt="">${r.c.n}</span></td><td class="r">${r.w?'':fmt(r.b)}</td><td class="r">${r.w?'en course':i?'+'+(r.t-rows[0].t).toFixed(2).replace('.',','):fmt(r.t)}</td></tr>`).join('')}
+/* ---------- Coupes : trois courses, des points, un trophée ---------- */
+const CUPS=[{id:'patte',n:'Coupe de la Patte',m:['ruines','neige','lagon']},{id:'nuit',n:'Coupe de la Nuit',m:['neon','volcan','canyon']},{id:'maitre',n:'Coupe des Maîtres',m:['canyon','neon','ruines'],lv:2}],CPT=[12,9,7,5,3,1],METAL=['or','argent','bronze'];let cup=null;
+const cupNew=k=>{cup={k,i:0,p:cars.map(()=>0),w:cars.map(()=>0),s:null}};
+function cupAdd(rows){if(cup.dn===cup.i)return;cup.dn=cup.i;cup.g=cars.map(()=>0);rows.forEach((r,i)=>{const j=cars.indexOf(r.c);cup.p[j]+=CPT[i];cup.g[j]=CPT[i];cup.w[j]=r.t})}
+const cupRank=()=>cars.map((c,j)=>j).sort((a,b)=>cup.p[b]-cup.p[a]||cup.w[a]-cup.w[b]);
+function cupBoard(){const R=cupRank(),p=R.indexOf(cars.indexOf(me)),end=cup.i===2,E=$('ei');
+ if(end){$('et').textContent=p?p<3?`${p+1}e de la coupe !`:`${p+1}e de la coupe`:'Coupe gagnée !';if(!cup.ok){cup.ok=1;const g=round5([400,250,150,50,30,20][p]*[.8,1,1.3][level]);save.coins+=g;cup.x=g;if(p<3){save.cup=save.cup||{};const o=save.cup[cup.k.id];if(o===undefined||p<o)save.cup[cup.k.id]=p}store()}$('es').textContent=cup.k.n;$('ec').innerHTML=`<i class="coin"></i>+${got} ramassées, +${cup.x} pour la coupe`}else $('es').textContent=`${cup.k.n}, course ${cup.i+1} sur 3`;
+ E.hidden=!(end&&p<3);if(end&&p<3)E.src='ui/u_'+METAL[p]+'.webp';$('again').textContent=end?'Terminer':'Course suivante';
+ $('tb').tBodies[0].innerHTML=R.map((j,i)=>`<tr class="${cars[j].me?'me':''}"><td>${i+1}</td><td><span class="n"><img src="${FACE(cars[j].ch0).url}" alt="">${cars[j].n}</span></td><td class="r">+${cup.g[j]}</td><td class="r">${cup.p[j]} pts</td></tr>`).join('');heads('Course','Total')}
+const heads=(a,b)=>{const h=$('tb').tHead.rows[0].cells;h[2].textContent=a;h[3].textContent=b};
 const round5=x=>Math.round(x/5)*5;

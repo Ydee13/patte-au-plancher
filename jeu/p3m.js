@@ -1,5 +1,5 @@
 /* ---------- Murets de pierres : on fonce dedans, les blocs volent ---------- */
-const MUC={neige:[3.2,4.4,5.4],lagon:[5.4,4.9,3.9],canyon:[3.4,2.5,1.9],volcan:[2.6,2.0,2.1],ruines:[4.4,4.1,3.5]};let mur$=[],murM=null;
+const MUC={neige:[3.2,4.4,5.4],lagon:[5.4,4.9,3.9],canyon:[3.4,2.5,1.9],volcan:[2.6,2.0,2.1],ruines:[4.4,4.1,3.5],neon:[9,11,24]};let mur$=[],murM=null;
 const mW=new THREE.Vector3(),mQ=new THREE.Quaternion(),mA=V(),mB=V();
 function murs(){mur$=[];murM=null;const fr=[.12,.29,.47,.60,.80],l=[];fr.forEach((f,j)=>{const s=hzSpot(f,13);if(s===null||hz.some(h=>abs(near(h.s,s))<40)||coins.some(c=>abs(near(c.s,s))<7)||l.some(q=>abs(near(q,s))<60))return;l.push(s);const o=[3.9,-3.9,2.6,-2.6,4.3][j],b=[];for(let q=0;q<3;q++)for(let i=0;i<4-q;i++)b.push({x:(i-(3-q)/2)*1.1,y:.40+q*.78,p:V(),v:V(),w:V(),q:new THREE.Quaternion()});mur$.push({s,o,b,t:0,on:1,dirty:1})});
  if(!mur$.length)return;murM=new THREE.InstancedMesh(wGeo('bloc_t'),blocMat(MUC[M.id]),mur$.length*9);murM.frustumCulled=false;murM.castShadow=murM.receiveShadow=true;world.add(murM);for(const m of mur$)murPose(m)}

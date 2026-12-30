@@ -17,16 +17,16 @@ let fbP=null;function loadFB(){if(fbP)return fbP;if(!netOK)return Promise.reject
  const b='https://www.gstatic.com/firebasejs/'+FBV+'/firebase-';return fbP=Promise.all(['app','auth','database'].map(k=>import(b+k+'.js'))).then(([a,A,D])=>{const app=app$=a.initializeApp(FB);A$=A;auth$=A.getAuth(app);auth$.languageCode='fr';try{db=realDB(D,app)}catch(e){db=null}A.onAuthStateChanged(auth$,onUser)}).catch(e=>{fbP=null;aMsg('Les comptes ne répondent pas. Vérifie ta connexion.',true);throw e})}
 
 /* sauvegarde du compte */
-const KEEP=['coins','own','ownG','skin','veh','wh','gl','chr','map','lv'],RK=()=>MAPS.map(m=>'rallye-best2-'+m.id);
-const okSave=d=>{if(!d||typeof d!=='object')return null;const L=(a,P)=>Array.isArray(a)?a.filter(i=>P.some(p=>p.id===i)):[];return{coins:clamp(floor(+d.coins||0),0,1e7),own:L(d.own,SKINS),ownG:L(d.ownG,[...PARTS.flat(),...CHR]),skin:d.skin,veh:d.veh,wh:d.wh,gl:d.gl,chr:d.chr,map:d.map,lv:d.lv,best:d.best||{}}};
+const KEEP=['coins','own','ownG','skin','veh','wh','gl','chr','map','lv','cup'],RK=()=>MAPS.map(m=>'rallye-best2-'+m.id);
+const okSave=d=>{if(!d||typeof d!=='object')return null;const L=(a,P)=>Array.isArray(a)?a.filter(i=>P.some(p=>p.id===i)):[];return{coins:clamp(floor(+d.coins||0),0,1e7),own:L(d.own,SKINS),ownG:L(d.ownG,[...PARTS.flat(),...CHR]),skin:d.skin,veh:d.veh,wh:d.wh,gl:d.gl,chr:d.chr,map:d.map,lv:d.lv,cup:d.cup&&typeof d.cup==='object'?d.cup:{},best:d.best||{}}};
 function pushSave(){if(!user||!db||busySave)return;clearTimeout(push$);push$=setTimeout(()=>{if(!user)return;const o={best:{}};for(const k of KEEP)o[k]=save[k];if(own0)[o.own,o.ownG]=own0;for(const k of RK()){const v=+localStorage.getItem(k);if(v>0)o.best[k]=v}db.set('carts/'+user.uid,{s:JSON.stringify(o),t:db.stamp()}).catch(()=>{})},1500)}
 let busySave=false;function pullSave(){const u=user;busySave=true;return db.get('carts/'+u.uid).then(v=>{if(user!==u)return;let c=null;try{c=v&&okSave(JSON.parse(v.s))}catch(e){}
   if(own0)[save.own,save.ownG]=own0;const same=save.uid===u.uid,other=save.uid&&!same;if(c){const U=(a,b)=>[...new Set([...a,...b])];
     if(other)save.own=['rallye'],save.ownG=['kart','rallye','sport','voile'];
-    save.coins=other?c.coins:same&&save.ut>=v.t?save.coins:same?c.coins:max(save.coins,c.coins);save.own=U(save.own,c.own);save.ownG=U(save.ownG,c.ownG);
+    save.coins=other?c.coins:same&&save.ut>=v.t?save.coins:same?c.coins:max(save.coins,c.coins);{const A=other?{}:save.cup||{},o={};for(const k of CUPS){const v=[A[k.id],c.cup[k.id]].filter(x=>x===0||x===1||x===2);if(v.length)o[k.id]=min(...v)}save.cup=o}save.own=U(save.own,c.own);save.ownG=U(save.ownG,c.ownG);
     if(!same){if(save.own.includes(c.skin))save.skin=c.skin;for(const k of['veh','wh','gl'])if(save.ownG.includes(c[k]))save[k]=c[k];if(c.chr>=0&&c.chr<CHR.length&&ownP(+c.chr))save.chr=+c.chr}
     for(const k of RK()){const a=other?0:+localStorage.getItem(k)||0,b=+c.best[k]||0;const m=a&&b?min(a,b):a||b;try{m?localStorage.setItem(k,m):localStorage.removeItem(k)}catch(e){}}
-  }else if(other){save.coins=100;save.own=['rallye'];save.ownG=['kart','rallye','sport','voile'];save.skin='rallye';save.veh='kart';save.wh='sport';save.gl='voile';if(!ownP(save.chr))save.chr=3;for(const k of RK())try{localStorage.removeItem(k)}catch(e){}}
+  }else if(other){save.cup={};save.coins=100;save.own=['rallye'];save.ownG=['kart','rallye','sport','voile'];save.skin='rallye';save.veh='kart';save.wh='sport';save.gl='voile';if(!ownP(save.chr))save.chr=3;for(const k of RK())try{localStorage.removeItem(k)}catch(e){}}
   if(owner){own0=[save.own,save.ownG];allOf()}save.uid=u.uid;busySave=false;store();if(state==='home'){cast();syncC();outfit();info()}}).catch(()=>{busySave=false})}
 saved=pushSave;keep$=()=>own0?{...save,own:own0[0],ownG:own0[1]}:save;
 // le créateur du jeu (liste « admins » du serveur, la même que l'ancien jeu) a tous les objets
@@ -36,7 +36,7 @@ let own0=null;async function askOwner(u){try{let v;if(window.__fake)v=window.__f
 function onUser(u){user=u;del$=false;if(!u)setOwner(false);else askOwner(u);drawAcc();if(u&&db)pullSave();if(!u&&net)leave();if(u&&(back$||join$)&&(!$('acc').hidden||!$('online').hidden)){back$=0;openNet()}else if(!$('online').hidden)drawNet()}
 
 /* écran du compte */
-const dlg=id=>{for(const i of['acc','online'])$(i).hidden=i!==id;setFo(null);foS=''};
+const dlg=id=>{for(const i of['acc','online','cups','inf'])$(i).hidden=i!==id;setFo(null);foS=''};
 function drawAcc(){$('acct').textContent=user?myName():'Compte';$('acct').hidden=!netOK;$('ain').hidden=!!user;$('aon').hidden=!user;$('at').textContent=user?'Ton compte':mode$==='up'?'Créer un compte':'Connexion';press('atab',b=>b.dataset.a===mode$);$('anl').hidden=mode$!=='up';$('ago').textContent=mode$==='up'?'Créer mon compte':'Me connecter';$('apw').autocomplete=mode$==='up'?'new-password':'current-password';$('afo').hidden=mode$==='up';$('ade').textContent=del$?'Confirmer : tout supprimer':'Supprimer mon compte';if(user){$('awho').textContent=(user.email||'')+(owner?' (créateur : tout est débloqué)':'');if(document.activeElement!==$('apn'))$('apn').value=myName()}}
 function openAcc(){aMsg('');drawAcc();dlg('acc');loadFB().catch(()=>{})}
 $('acct').onclick=()=>{join$='';back$=0;openAcc()};$('acx').onclick=()=>{join$='';back$=0;dlg()};for(const b of $('atab').children)b.onclick=()=>{mode$=b.dataset.a;aMsg('');drawAcc()};

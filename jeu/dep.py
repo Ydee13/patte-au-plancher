@@ -8,7 +8,7 @@ for f in os.listdir(D):
 for f in os.listdir(S):
     if f=='old.html' or f=='tx.js' and 'tx.js' not in open(S+'/index.html').read():continue
     p=S+'/'+f;(shutil.copytree if os.path.isdir(p) else shutil.copy)(p,D+'/'+f)
-desc="Jeu de course 3D arcade : 5 circuits, loopings, drift, objets, 20 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette."
+desc="Jeu de course 3D arcade : 6 circuits, 3 coupes, loopings, drift, objets, 28 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette."
 h=open(D+'/index.html').read();h=re.sub(r'<meta name="claude:search"[^>]*>\n','',h)
 h=h.replace('<title>Patte au Plancher</title>\n',f'''<title>Patte au Plancher</title>
 <meta name="description" content="{desc}">

@@ -95,8 +95,14 @@ def i_rouage():
     for i in range(n):
         for d,r in((-.26,.62),(-.17,.86),(.17,.86),(.26,.62)):a=(i+d)/n*6.28318;O.append((r*math.cos(a),r*math.sin(a)))
     N=len(O);I_=[(.27*math.cos(i/N*6.28318-.18),.27*math.sin(i/N*6.28318-.18)) for i in range(N)];vs=[(x,y,z) for z in(-.16,.16) for x,y in O+I_];put(vs,[(i,(i+1)%N,N+(i+1)%N,N+i) for i in range(N)]+[(2*N+i,3*N+i,3*N+(i+1)%N,2*N+(i+1)%N) for i in range(N)]+[(i,2*N+i,2*N+(i+1)%N,(i+1)%N) for i in range(N)]+[(N+i,N+(i+1)%N,3*N+(i+1)%N,3*N+i) for i in range(N)],K('#ffb52a',.18,.35),True,.035);lat([(.27,.10),(.30,.20),(.40,.21),(.43,.16)],CH,(0,0,0),(0,0,1),40)
+def i_coupe(c1,c2):
+    m=K(c1,.16,.55);d=K(c2,.22,.45);lat([(0,-.30),(.13,-.30),(.17,-.24),(.40,-.06),(.56,.22),(.62,.56),(.64,.80),(.68,.84),(.66,.90),(.60,.90),(.56,.80),(.0,.70)],m,(0,0,0),(0,1,0),64);lat([(.60,.60),(.655,.60),(.665,.66),(.655,.72),(.60,.72)],d,(0,0,0),(0,1,0),64)
+    lat([(.16,-.30),(.10,-.36),(.09,-.48),(.15,-.56),(.20,-.58)],m,(0,0,0),(0,1,0),40);lat([(0,-.56),(.34,-.56),(.38,-.62),(.38,-.66),(0,-.66)],d,(0,0,0),(0,1,0),48);bx((.44,.12,.34),(0,-.80,0),K('#2f55c8',.25),bev=.05)
+    for k in S2:tube([(k*.58,.66,0),(k*.86,.68,0),(k*.92,.44,0),(k*.78,.16,0),(k*.44,.02,0)],.065,d,8,False,14)
+    P=K('#fff8e6',.25);el(0,.20,.555,.19,.15,.09,P,n=22)
+    for x,y in((-.25,.37),(-.09,.49),(.09,.49),(.25,.37)):el(x,y,(.625**2-x*x)**.5-.01,.078,.10,.07,P,n=16)
 P_=dict(pan=(panneau_,1.02,1.02,512,512),bt_o=(lambda:bouton('#ff8a08','#ffb422'),1.02,.44,480,207),bt_b=(lambda:bouton('#1d4fd8','#3f86ff'),1.02,.44,480,207),bt_r=(lambda:bouton('#c8142a','#ff4a4a'),1.02,.44,480,207),seg=(rail_,1.02,.38,480,179),seg_on=(cle,1.02,.44,480,207),cad=(cadran,1.02,1.02,320,320),cad_l=(cadran_l,1.02,1.02,320,320),mol=(molette,1.03,1.03,300,300),sw1=(lambda:inter(1),1.02,.58,320,182),sw0=(lambda:inter(0),1.02,.58,320,182))
-IC_=dict(note=i_note,hp=i_hp,cle=i_cle,casque=i_casque,pinceau=i_pinceau,diam=i_diam,doigt=i_doigt,plein=i_plein,vib=i_vib,drap=i_drap,globe=i_globe,rouage=i_rouage)
+IC_=dict(or_=lambda:i_coupe('#ffb80f','#ff8a08'),argent=lambda:i_coupe('#c9d4ea','#8fa0c4'),bronze=lambda:i_coupe('#e08a4a','#a8522a'),note=i_note,hp=i_hp,cle=i_cle,casque=i_casque,pinceau=i_pinceau,diam=i_diam,doigt=i_doigt,plein=i_plein,vib=i_vib,drap=i_drap,globe=i_globe,rouage=i_rouage)
 def lum(k=1):area((-2.4,2.8,4.6)and(-2.4,-4.6*0+2.8,4.6),2.2,0) if 0 else None
 for nm in A or list(P_)+list(IC_):
     reset();MATS.clear();s=bpy.context.scene;ic=nm in IC_

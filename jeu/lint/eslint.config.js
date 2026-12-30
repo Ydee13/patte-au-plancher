@@ -1,0 +1,1 @@
+module.exports=[{files:['a.js'],languageOptions:{ecmaVersion:2023,sourceType:'script'},linterOptions:{reportUnusedDisableDirectives:false},rules:{'no-undef':2,'no-const-assign':2,'no-dupe-keys':1}}]

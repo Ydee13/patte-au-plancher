@@ -1,0 +1,8 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p4.js')
+r("$('vib').hidden=v!=='g';","$('vib').hidden=v!=='g'&&!window.NATIF;")
+op('p5.js')
+r("const vib=(a,b,ms)=>{if(ui!=='g'||save.vib===0||!gpK)return;","const vib=(a,b,ms)=>{if(save.vib===0)return;if(ui==='t'&&window.NATIF)return NATIF.vib(a,b,ms);if(ui!=='g'||!gpK)return;")
+r("function backPad(){","/* bouton retour d'Android : false = on est à l'accueil, l'application peut se ranger */\nfunction retour(){if(!$('pause').hidden||!$('acc').hidden||!$('online').hidden||!$('cups').hidden||!$('inf').hidden||state==='shop'||state==='end'&&!$('end').hidden){backPad();return true}if(state==='race'||state==='grid'){pause(true);return true}return state!=='home'||busy}\nfunction backPad(){")
+r("window.game={","window.game={retour,get music(){return ac},")
+op('')
