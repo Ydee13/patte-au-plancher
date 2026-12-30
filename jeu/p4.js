@@ -60,7 +60,7 @@ $('buy').onclick=()=>{const k=SKINS.find(s=>s.id===sel);if(!save.own.includes(se
 $('toshop').onclick=shop;
 /* garage : trois colonnes à faire défiler, la pièce du milieu est choisie */
 let gs=['kart','sport','voile'],gl$=0,tab$='g';const COL=['g0','g1','g2'].map($);
-COL.forEach((el,c)=>{el.innerHTML=PARTS[c].map(p=>`<button data-g="${p.id}" aria-label="${p.n}"><img src="ui/g_${p.id==='rallye'?'rally':p.id==='sport'?'wheel':c===2?p.m:p.id}.webp?2" alt="" loading="lazy" draggable="false"><small></small></button>`).join('');
+COL.forEach((el,c)=>{el.innerHTML=PARTS[c].map(p=>`<button data-g="${p.id}"${NEW3.has(p.id)?' data-new':''} aria-label="${p.n}${NEW3.has(p.id)?', nouveau':''}"><img src="ui/g_${p.id==='rallye'?'rally':p.id==='sport'?'wheel':c===2?p.m:p.id}.webp?2" alt="" loading="lazy" draggable="false"><small></small></button>`).join('');
  for(const b of el.children)b.onclick=()=>{const i=[...el.children].indexOf(b);el.scrollTo({top:b.offsetTop-(el.clientHeight-b.offsetHeight)/2,behavior:'smooth'});choose(c,i)};
  let to=0;el.addEventListener('scroll',()=>{if(tab$!=='g'||state!=='shop')return;clearTimeout(to);to=setTimeout(()=>{const m=el.scrollTop+el.clientHeight/2;let b=0,d=1e9;[...el.children].forEach((x,i)=>{const q=abs(x.offsetTop+x.offsetHeight/2-m);if(q<d){d=q;b=i}});choose(c,b)},90)},{passive:true})});
 const center$=()=>COL.forEach((el,c)=>{const b=el.querySelector(`[data-g="${gs[c]}"]`);el.scrollTop=b.offsetTop-(el.clientHeight-b.offsetHeight)/2});
