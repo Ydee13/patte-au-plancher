@@ -1,4 +1,29 @@
-{"appId":"me.angelovds.patteauplancher","appName":"Patte au Plancher","webDir":"www","backgroundColor":"#1b2440","zoomEnabled":false,
- "android":{"allowMixedContent":false,"captureInput":false},
- "ios":{"contentInset":"never","scrollEnabled":false,"allowsLinkPreview":false},
- "plugins":{"SplashScreen":{"launchAutoHide":false,"backgroundColor":"#1b2440","showSpinner":false,"androidScaleType":"CENTER_CROP"}}}
+{
+ "appId": "me.angelovds.patteauplancher",
+ "appName": "Patte au Plancher",
+ "webDir": "www",
+ "backgroundColor": "#1b2440",
+ "zoomEnabled": false,
+ "android": {
+  "allowMixedContent": false,
+  "captureInput": false
+ },
+ "ios": {
+  "contentInset": "never",
+  "scrollEnabled": false,
+  "allowsLinkPreview": false
+ },
+ "plugins": {
+  "SplashScreen": {
+   "launchAutoHide": false,
+   "backgroundColor": "#1b2440",
+   "showSpinner": false,
+   "androidScaleType": "CENTER_CROP"
+  },
+  "SystemBars": {
+   "insetsHandling": "disable",
+   "hidden": true,
+   "style": "DARK"
+  }
+ }
+}

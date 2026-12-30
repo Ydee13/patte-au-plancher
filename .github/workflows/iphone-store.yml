@@ -1,0 +1,43 @@
+# Envoie l'application à l'App Store. Se lance en poussant la branche « app-store ».
+# Demande quatre secrets dans le dépôt : APPLE_EQUIPE, APPLE_CLE_ID, APPLE_EMETTEUR, APPLE_CLE (le contenu du fichier .p8)
+name: iPhone vers l'App Store
+on:
+  push:
+    branches: [app-store]
+permissions:
+  contents: read
+jobs:
+  envoyer:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Construire, signer et envoyer
+        env:
+          EQUIPE: ${{ secrets.APPLE_EQUIPE }}
+          CLE_ID: ${{ secrets.APPLE_CLE_ID }}
+          EMETTEUR: ${{ secrets.APPLE_EMETTEUR }}
+          CLE: ${{ secrets.APPLE_CLE }}
+        run: |
+          set -eo pipefail
+          for v in EQUIPE CLE_ID EMETTEUR CLE; do [ -n "${!v}" ] || { echo "Il manque le secret $v"; exit 1; }; done
+          K="$RUNNER_TEMP/cle.p8"; printf '%s' "$CLE" > "$K"
+          cd ios/App
+          A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$CLE_ID" -authenticationKeyIssuerID "$EMETTEUR")
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive DEVELOPMENT_TEAM="$EQUIPE" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${A[@]}" archive | tail -40
+          cat > export.plist <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$EQUIPE</string>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist export.plist -exportPath build/sortie "${A[@]}"
+          rm -f "$K"
