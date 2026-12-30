@@ -92,7 +92,7 @@ const eng=k=>engC[k]||(engC[k]=engBuf(ac,k));
 let sfxP;function loadSfx(){if(sfxP||!OAC)return sfxP;return sfxP=(async()=>{try{for(const k in REC)SFX[k]=await render(...REC[k]);for(let i=0;i<6;i++)for(const m of['joie','aie','gagne'])SFX['v'+i+m]=await render(m==='gagne'?1.1:.7,k=>voice(k,i,m))}catch(e){}})()}
 let rumble=()=>{};
 function play(n,v=1,rate=1,pan=0,wetK=.25){if(arguments.length<4)rumble(n);const b=SFX[n];if(!ac||!b||mute||ac.state!=='running')return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g);let o=g;if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);o=p}o.connect(be);if(wetK){const w=ac.createGain();w.gain.value=wetK;o.connect(w);w.connect(rv)}s.start();return s}
-const pick$=a=>a[floor(Math.random()*a.length)];let vT=0;const speak=(m,c=me,v=.75)=>{if(!ac||ac.currentTime-vT<.7&&m!=='gagne')return;vT=ac.currentTime;play('v'+VX[c.ch0]+m,v,pick$(PIT))};
+const pick$=a=>a[floor(Math.random()*a.length)];let vT=0;const speak=(m,c=me,v=.75)=>{return;if(!ac||ac.currentTime-vT<.7&&m!=='gagne')return;vT=ac.currentTime;play('v'+VX[c.ch0]+m,v,pick$(PIT))};
 /* son placé dans l'espace par rapport au joueur */
 function playAt(n,x,z,v=1){const d=hypot(x-me.x,z-me.z);if(d>70)return;const a=wrap(atan2(x-me.x,z-me.z)-me.a);play(n,v/(1+d*.09),1,-sin(a)*min(1,d/12))}
 const loopN=(b,o)=>{const s=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);if(p){g.connect(p);p.connect(o)}else g.connect(o);s.start();return{s,g,p}};

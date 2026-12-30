@@ -12,7 +12,7 @@ desc="Jeu de course 3D arcade : 30 circuits, 11 coupes, loopings, drift, objets,
 h=open(D+'/index.html').read();h=re.sub(r'<meta name="claude:search"[^>]*>\n','',h)
 h=h.replace('<title>Patte au Plancher</title>\n',f'''<title>Patte au Plancher</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#1b2440">
+<meta name="theme-color" content="#101318">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +24,7 @@ h=h.replace('<title>Patte au Plancher</title>\n',f'''<title>Patte au Plancher</t
 os.makedirs(D+'/icons');i=Image.open('icone.png')
 for n,s in(('icon-192',192),('icon-512',512),('apple-touch-icon',180)):i.resize((s,s),3).save(f'{D}/icons/{n}.png')
 Image.open('gp2.png').convert('RGB').resize((1200,675),3).crop((0,22,1200,652)).save(D+'/icons/apercu.jpg',quality=86)
-json.dump({"name":"Patte au Plancher","short_name":"Patte","description":desc,"lang":"fr","id":"./","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"any","background_color":"#1b2440","theme_color":"#1b2440","categories":["games"],"icons":[{"src":f"icons/icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any"} for s in(192,512)]+[{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'/manifest.webmanifest','w'),ensure_ascii=False,indent=2)
+json.dump({"name":"Patte au Plancher","short_name":"Patte","description":desc,"lang":"fr","id":"./","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"any","background_color":"#101318","theme_color":"#101318","categories":["games"],"icons":[{"src":f"icons/icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any"} for s in(192,512)]+[{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'/manifest.webmanifest','w'),ensure_ascii=False,indent=2)
 open(D+'/sw.js','w').write('''// Efface les fichiers gardés par l'ancien jeu sur les appareils, puis se désinstalle.
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil((async()=>{

@@ -49,7 +49,7 @@ function pad$(){let L=[];try{L=navigator.getGamepads?[...navigator.getGamepads()
  const O=gpO;gpO=P;if(P.on&&ui!=='g'){setUI('g');if(boxOf()){setFo(first(boxOf()));}}
  if(ui!=='g'){if(fo)setFo(null);return}
  const hit=k=>P[k]&&!O[k],go=!paused&&$('pause').hidden&&(state==='race'||state==='grid');
- if(go){let v=abs(P.x)<.14?0:Math.sign(P.x)*min(1,((abs(P.x)-.14)/.78))**1.35;if(P.bl)v=-1;if(P.br)v=1;key.l=v<0?-v:0;key.r=v>0?v:0;key.b=P.br1||P.bo||state==='grid'&&(P.bx||P.br2)?1:0;key.k=P.bl2?1:0;if(state==='race'&&(hit('bl1')||hit('bs')||hit('bt')))use(me);if(hit('bp'))pause(true);if(fo)setFo(null);gpD='';return}
+ if(go){let v=abs(P.x)<.14?0:Math.sign(P.x)*min(1,((abs(P.x)-.14)/.78))**1.35;if(P.bl)v=-1;if(P.br)v=1;key.l=v<0?-v:0;key.r=v>0?v:0;key.b=P.br1||P.bo||state==='grid'&&(P.bx||P.br2)?1:0;key.k=P.bl2?1:0;if(state==='race'){if(hit('bt'))use(me,1);else if(hit('bl1')||hit('bs'))use(me,P.y>.55)}if(hit('bp'))pause(true);if(fo)setFo(null);gpD='';return}
  const x=boxOf(),s=x?x.id+(x.id==='shop'?tab$:''):'';if(s!==foS){foS=s;setFo(x?first(x):null)}
  if(!x)return;if(hit('bx')){okPad();return}if(hit('bo')){backPad();return}
  if(hit('bp')&&x.id!=='cups'&&x.id!=='inf'&&x.id!=='pou'){if(!$('pause').hidden)$('resume').click();else if(state==='end')$('again').click();else if(state==='home'&&x.id==='home')begin();return}

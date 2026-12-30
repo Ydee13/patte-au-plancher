@@ -2,6 +2,8 @@ import json,os
 s=open('v2.html').read()
 def sl(a,b):
     i=s.index(a);j=s.index(b,i);return s[i:j]
+# style adulte : contraste
+CT=1
 def rr(t,a,b):
     assert t.count(a)==1,(t.count(a),a[:70]);return t.replace(a,b)
 A=sl("const $=i=>","/* ---------- Moteur")
@@ -11,7 +13,7 @@ C=rr(C,"mTyre=new THREE.MeshStandardMaterial({color:0x101014,roughness:.95})","m
 C=rr(C,"color:0xd9dbe4,roughness:.8}),2)","color:0xd9dbe4,roughness:.8}),1)")
 P=sl("const HF=","function size()")
 P=rr(P,"tm:{value:0}}","tm:{value:0},ex:{value:.8}}");P=rr(P,"tm:{value:0},ex","uw:{value:0},tm:{value:0},ex");P=rr(P,"uniform float m,as,tm;","uniform float m,as,tm,ex,uw;");P=rr(P,"aces(c*.80)","aces(mix(c,c*vec3(.62,1.12,1.18)+vec3(.0,.012,.018),uw)*ex)")
-P=rr(P,"rgb*.16+","rgb*.07+");P=rr(P,"rgb*.2;","rgb*.07;");P=rr(P,"*.026*s.z","*.006*s.z");P=rr(P,"vec3(.93,1.0,1.06),c*vec3(1.03,1.,.94)","vec3(.97,1.0,1.03),c*vec3(1.01,1.,.98)");P=rr(P,"mix(vec3(l),c,1.);","mix(vec3(l),c,1.24);");P=rr(P,"r)*.5;","r)*.2;");P=rr(P,"*.022;","*.007;");P=rr(P,"*.085:0","*.03:0");P=rr(P,"smoothstep(.95,1.7,length(k*vec2(.85,.95)))","smoothstep(1.3,2.3,length(k*vec2(.85,.8)))")
+P=rr(P,"rgb*.16+","rgb*.07+");P=rr(P,"rgb*.2;","rgb*.07;");P=rr(P,"*.026*s.z","*.006*s.z");P=rr(P,"vec3(.93,1.0,1.06),c*vec3(1.03,1.,.94)","vec3(.97,1.0,1.03),c*vec3(1.01,1.,.98)");P=rr(P,"mix(vec3(l),c,1.);","mix(vec3(l),c,sa);c=mix(c*vec3(.92,.99,1.08),c*vec3(1.04,1.0,.94),smoothstep(.05,.65,l));");P=rr(P,"r)*.5;","r)*.34;");P=rr(P,"*.022;","*.007;");P=rr(P,"*.085:0","*.03:0");P=rr(P,"smoothstep(.95,1.7,length(k*vec2(.85,.95)))","smoothstep(1.3,2.3,length(k*vec2(.85,.8)))")
 P=rr(P,"uw:{value:0},tm","uw:{value:0},lite:{value:0},tm");P=rr(P,"tm,ex,uw;","tm,ex,uw,lite;");P=rr(P,"for(int i=0;i<9;i++)c+=texture2D(t,u-d*bl*(float(i)+n-.5)/9.).rgb;c/=9.;","if(bl<.0004||lite>.5)c=texture2D(t,u).rgb;else{for(int i=0;i<6;i++)c+=texture2D(t,u-d*bl*(float(i)+n-.5)/6.).rgb;c/=6.;}");P=rr(P,"if(s.z>0.){","if(s.z>0.&&lite<.5){");P=rr(P,"i<18","i<9");P=rr(P,"/22.;","/11.;");P=rr(P,"*.006*s.z","*.012*s.z")
 Z=sl("function size()","addEventListener('resize',size);")
 Z=rr(Z,"R.setPixelRatio(pr)","R.setPixelRatio(max(pr,outR))")
@@ -23,4 +25,5 @@ P=rr(P,"lite:{value:0},tm","lite:{value:0},px:{value:new THREE.Vector2(1,1)},tm"
 f=lambda n:open(n).read().replace('/*MDL*/',open('/home/claude/bl/models.min.json').read()) if n=='p2.js' else open(n).read()
 import subprocess;subprocess.run(['python3','maps2.py'],check=True);p1=f('p1.js');assert p1.count("let M,T,L,DS,curve,mb$='';")==1
 _i=p1.index('const E0=');_j=p1.index('\nconst mod=',_i);p1=p1[:_j]+'\n'+f('maps2.js')+p1[_j:]
+assert P.count('c*c*(3.-2.*c),.22)')==1;P=rr(P,'uw:{value:0},lite','sa:{value:.9},uw:{value:0},lite');P=rr(P,'tm,ex,uw,lite;','tm,ex,uw,lite,sa;');P=P.replace('c*c*(3.-2.*c),.22)','c*c*(3.-2.*c),.58)')
 open('/home/claude/rallye/index.html','w').write(f('head.html')+A+p1+G+f('p2.js')+f('p2k.js')+f('p2g.js')+C+f('p3.js')+f('p3h.js')+f('p3m.js')+f('p3n.js')+P+Z+f('p35.js')+f('sco2.js')+f('p4.js')+f('p44.js')+f('p45.js')+f('p5.js'))

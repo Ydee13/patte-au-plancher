@@ -63,6 +63,8 @@ const crete=(x,y)=>{let s=0,a=.55;for(let i=0;i<4;i++){s+=a*(1-abs(2*noise(x,y)-
 const E0=(x,z)=>M.ea*(9*sin(x*.0125+.6)*cos(z*.0105)+4*sin(z*.021+x*.008));
 function E(x,z){let e=E0(x,z);for(const l of M.f.loops)if(l.e!==undefined){const d=(x-l.cx)**2+(z-l.cz)**2;if(d<14400)e=lerp(l.e,e,ss(46,120,sqrt(d)))}return e}
 const mod=(a,n)=>((a%n)+n)%n;
+/* style adulte : loopings en métal, lumière plus marquée, brume un peu plus dense, pas de montgolfières */
+for(const m of MAPS){m.lp=['#3a3f47','#5a616b','#23272d','#4a5058',m.lp[4],'#6b727c','#c9ced6','#2e333a'];m.nb=1;m.hemi=[m.hemi[0],m.hemi[1],m.hemi[2]*.74];m.sun=[m.sun[0],m.sun[1]*1.10];m.fog=[m.fog[0],m.fog[1]*1.25]}
 function at(s,o){const f=mod(s/DS,N),i=floor(f),u=f-i,A=T[i%N],B=T[(i+1)%N],a=A.a+wrap(B.a-A.a)*u;return{x:lerp(A.x,B.x,u)+cos(a)*o,z:lerp(A.z,B.z,u)-sin(a)*o,a,i:i%N}}
 function dist(x,z,g){let m=1e9,k=0;for(let i=0;i<N;i+=4){if(g&&abs(T[i].h)>.6)continue;const d=(T[i].x-x)**2+(T[i].z-z)**2;if(d<m){m=d;k=i}}return[sqrt(m),k]}
 /* éléments du circuit : looping, tremplin, pont ou tunnel sous-marin, piste relevée */
@@ -95,7 +97,7 @@ const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:ECO&&aa$,powerPreferenc
 R.toneMapping=THREE.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||a.z-b.z);
 let pr=1,ql=2;
 if(ECO){document.documentElement.classList.add('eco');R.shadowMap.enabled=false;R.toneMapping=THREE.CustomToneMapping;const C=THREE.ShaderChunk;
- C.tonemapping_pars_fragment=C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);float l=dot(c,vec3(.25,.65,.1));c=mix(vec3(l),c,1.24);return clamp(mix(c,c*c*(3.-2.*c),.22),0.,1.);}');
+ C.tonemapping_pars_fragment=C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 c){c*=toneMappingExposure;c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);float l=dot(c,vec3(.25,.65,.1));c=mix(vec3(l),c,.84);c=mix(c*vec3(.92,.99,1.08),c*vec3(1.04,1.0,.94),smoothstep(.05,.65,l));return clamp(mix(c,c*c*(3.-2.*c),.45),0.,1.);}');
  const S0=THREE.ShaderMaterial;THREE.ShaderMaterial=class extends S0{constructor(p){if(p&&p.fragmentShader&&p.depthTest!==false){const f=p.fragmentShader,i=f.lastIndexOf('}');p={...p,fragmentShader:f.slice(0,i)+'\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}}super(p)}}}
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.45,2600);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),V3=a=>V(...a);

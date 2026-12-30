@@ -105,8 +105,8 @@ function puppet(c,dt){const n=c.nb;if(!n){c.v=c.vx=c.vz=0;c.boost=0;return}const
   c.loop=null;c.vy=0;c.s=b+l.X+ld-l.len;c.o=n.lo+loopC(l,1)}else{if(c.loop){c.loop=null;c.vy=0;c.s=n.s;c.o=n.o}
   const w=n.v*cos(clamp(n.ra,-1.2,1.2)),ts=n.s+w*e,to=clamp(n.o+clamp(n.vo,-14,14)*min(e,.3),-13,13),d=ts-c.s;if(abs(d)>14){c.s=ts;c.o=to;c.gy=null;c.air=0;c.vy=0}else{c.s+=max(0,(dead?0:w)*dt+d*(1-exp(-6*dt)));c.o+=(to-c.o)*(1-exp(-8*dt))}}
  const p=at(c.s,c.o);c.x=p.x;c.z=p.z;c.idx=p.i;c.a+=wrap(p.a+n.ra-c.a)*(1-exp(-12*dt));if(abs(wrap(p.a+n.ra-c.a))>1.5)c.a=p.a+n.ra;c.v=dead?0:n.v;c.vx=sin(c.a)*c.v;c.vz=cos(c.a)*c.v}
-fired=(c,k)=>{if(net&&net.rid&&!c.net)nd.push(R$('e'),[net.rid,c.slot,k,net.uid].join()).catch(()=>{})};
-function event$(v){const[id,sl,k,u]=String(v).split(',');if(!net||id!==net.rid||u===net.uid||!ITEMS.includes(k)||state==='home')return;const c=cars.find(c=>c.slot===+sl);if(!c||!c.net)return;act(c,k)}
+fired=(c,k,ar)=>{if(net&&net.rid&&!c.net)nd.push(R$('e'),[net.rid,c.slot,k,net.uid,ar?1:0].join()).catch(()=>{})};
+function event$(v){const[id,sl,k,u,ar]=String(v).split(',');if(!net||id!==net.rid||u===net.uid||!ITEMS.includes(k)||state==='home')return;const c=cars.find(c=>c.slot===+sl);if(!c||!c.net)return;act(c,k,ar==='1')}
 let rol$=0,gap$=0;function netFrame(){const k=net,t=performance.now();if(!k||!k.rid||state==='home'||state==='shop')return;if(t-gap$>1500)k.hold=t+700;gap$=t;if(state==='grid')return;if(t-rol$>400){rol$=t;roles();if(state==='end'&&!$('end').hidden&&!k.fin){board();k.fin=cars.every(c=>c.done)}}
  if(t-k.sent>110){k.sent=t;const L=cars.filter(c=>!c.net);nd.set(R$('s/'+k.uid),k.rid+','+Math.round(nd.now())+';'+L.map(pack).join(';')).catch(()=>{})}
  const w=innerWidth,h=innerHeight;for(const c of cars){const d=k.lab[c.slot];if(!d)continue;nv$.copy(c.g.position);nv$.y+=2.9;const q=nv$.distanceTo(cam.position);nv$.project(cam);const on=state==='race'&&nv$.z<1&&q<70&&q>5&&abs(nv$.x)<1.05;d.style.opacity=on?1:0;if(on)d.style.transform=`translate(${((nv$.x*.5+.5)*w).toFixed(1)}px,${((.5-nv$.y*.5)*h).toFixed(1)}px) translate(-50%,-100%) scale(${clamp(16/q,.55,1).toFixed(2)})`}}
