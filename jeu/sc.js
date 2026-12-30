@@ -1,0 +1,4 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:420,height:700});await p.waitForFunction(()=>game.gar,null,{timeout:60000});await p.evaluate(()=>game.outfit('kart'));await go();await p.evaluate(()=>{game.freeze=true});await run(100);
+await p.evaluate(()=>{game.key.r=0;game.key.b=0;game.key.l=1;for(let i=0;i<24;i++)game.step(1/60)});await p.waitForTimeout(1500);await S('sc0.png');
+await p.evaluate(()=>{game.key.l=0;game.key.r=1;for(let i=0;i<40;i++)game.step(1/60)});await p.waitForTimeout(1500);await S('sc1.png');
+await p.evaluate(()=>game.key.r=0);let k=0;while(!(await p.evaluate(()=>!!game.me.loop))&&k++<150)await run(6);await run(20);await p.waitForTimeout(2500);await S('sc2.png');k=0;while(await p.evaluate(()=>game.state=='race')&&k++<25)await run(600);console.log('fin',await p.evaluate(()=>game.state+' '+game.me.done))}

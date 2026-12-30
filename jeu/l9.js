@@ -1,0 +1,1 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:844,height:390});await S('l1.png');await go();await run(200);await p.waitForTimeout(1200);await S('l3.png');await run(30000);await p.waitForTimeout(4000);await S('l4.png');await p.setViewportSize({width:390,height:780});await S('e.png')}

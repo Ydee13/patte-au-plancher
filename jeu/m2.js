@@ -1,0 +1,7 @@
+module.exports=async({p,S,run,go})=>{for(const m of(process.env.MP||'neige,lagon,canyon,volcan').split(',')){await p.evaluate(m=>game.pick(m),m);await p.waitForFunction(m=>!game.busy&&game.save.map==m,m,{timeout:60000});await go();await run(+process.env.N||300);
+console.log(m,await p.evaluate(async()=>{game.freeze=true;const P=WebGL2RenderingContext.prototype;let t=0,d=0;const F={};for(const n of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const f=P[n];P[n]=function(...a){d++;const c=n.startsWith('drawE')?a[1]:a[2];t+=c/3*(n.endsWith('Instanced')?a[a.length-1]:1)}}
+const D=game.dbg,out=[];const mk=()=>{D.draw(1);t=d=0;D.draw(1);const a=t;t=0;game.reflects();const b=t;return[Math.round(a/1000),Math.round(b/1000)]};out.push('q'+game.q[0],'base',mk().join('+'),'appels',d);
+// passe principale : triangles visibles par objet
+const fr=new (D.cam.projectionMatrix.constructor)();fr.multiplyMatrices(D.cam.projectionMatrix,D.cam.matrixWorldInverse);
+const L=[];for(const o of[...D.world.children]){if(!o.visible||!(o.isMesh||o.children.length))continue;const b=mk();o.visible=false;const a=mk();o.visible=true;const k=(b[0]-a[0])+(b[1]-a[1]);if(k>6)L.push([k,(o.isInstancedMesh?'I'+o.count+' ':'')+(o.geometry?o.geometry.index?o.geometry.index.count/3|0:o.geometry.attributes.position.count/3|0:'grp')])}
+L.sort((a,b)=>b[0]-a[0]);return out.join(' ')+' | '+L.slice(0,22).map(q=>q.join(':')).join(', ')}))}}

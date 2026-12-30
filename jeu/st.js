@@ -1,0 +1,1 @@
+module.exports=async({p,S})=>{await p.waitForFunction(()=>game.gar,null,{timeout:60000});await p.tap('text=Réglages');await p.waitForTimeout(600);for(let i=0;i<3;i++){console.log(await p.evaluate(()=>{const b=document.querySelector('#snd');return b.textContent+' '+b.scrollWidth+'/'+b.clientWidth}));if(!i)await S('st0.png');await p.tap('#snd');await p.waitForTimeout(300)}}

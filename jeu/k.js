@@ -1,0 +1,1 @@
+module.exports=async({p,S,run,go})=>{await S('j0.png');await p.evaluate(()=>game.pick('canyon'));await p.waitForFunction(()=>!game.busy&&game.save.map=='canyon',null,{timeout:60000});await go();console.log(await run(30000));await p.waitForTimeout(6000);await S('e.png')}

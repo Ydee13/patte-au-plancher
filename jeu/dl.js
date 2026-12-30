@@ -1,0 +1,1 @@
+module.exports=async({p,S})=>{const bad=[];p.on('response',r=>{if(r.status()>=400)bad.push(r.url())});await p.reload();await p.waitForFunction(()=>window.game&&game.gar&&!game.busy,null,{timeout:70000});console.log('ok',await p.title(),bad.join(' '))}

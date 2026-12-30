@@ -1,0 +1,11 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p35.js')
+r("const nz=bufOf(x,2,()=>Math.random()*2-1),","const nz=nzB[x.sampleRate]||(nzB[x.sampleRate]=bufOf(x,2,()=>Math.random()*2-1)),")
+r("function track(id){if(TRK[id]||!OAC)return TRK[id];","let ir$;async function chunks(n,f,len,sr,step){const N=ceil(len*sr),A=[new Float32Array(N),new Float32Array(N)];for(let q=0;q<n;q++){const b=await render(step+2.2,k=>f(k,q),sr,2),o=round$(q*step*sr);for(let c=0;c<2;c++){const s=b.getChannelData(c),d=A[c];for(let i=0;i<s.length;i++)d[(o+i)%N]+=s[i]}await new Promise(r=>setTimeout(r,8))}let m=0;for(const d of A)for(let i=0;i<N;i+=3)m+=d[i]*d[i];const g=.2/Math.sqrt(m*3/(2*N)||1),o=new OAC(2,1,sr).createBuffer(2,N,sr);for(let c=0;c<2;c++){const s=A[c],d=o.getChannelData(c);for(let i=0;i<N;i++)d[i]=tanh(s[i]*g*1.1)*.95}return o}\nfunction track(id){if(TRK[id]||!OAC)return TRK[id];")
+r("return TRK[id]=render(len+2.2,k=>{const x=k.x,mst=x.createDynamicsCompressor();mst.threshold.value=-16;mst.ratio.value=3.5;mst.connect(x.destination);const cv=x.createConvolver(),rs=x.createGain();cv.buffer=verb(x,1.5);","return TRK[id]=chunks(B*R/2,(k,Z)=>{const x=k.x,mst=x.createGain();mst.gain.value=.5;mst.connect(x.destination);const cv=x.createConvolver(),rs=x.createGain();cv.buffer=ir$&&ir$.sampleRate===x.sampleRate?ir$:(ir$=verb(x,1.4));")
+r("T=i=>i*e+(i%2?Q.sw*e:0);","T=i=>(i-Z*16)*e+(i%2?Q.sw*e:0);")
+r("for(let r=0;r<R;r++)for(let b=0;b<B;b++){const c=Q.c[b],i0=(r*B+b)*8,","for(let y=Z*2;y<Z*2+2;y++){const r=floor(y/B),b=y%B,c=Q.c[b],i0=y*8,")
+i=s.index("},sr,2).then(b=>{ // la");j=s.index(".catch(()=>TRK[id]=null)}",i)
+s=s[:i]+"},len,sr,16*e).then(b=>TRK[id]=b)"+s[j:]
+r("const m=ceil(sr*.02);","let e=0;for(let i=0;i<n;i+=2)e+=a[i]*a[i];e=.24/Math.sqrt(e*2/n);for(let i=0;i<n;i++)a[i]*=e;b.getChannelData(0).set(a);const m=ceil(sr*.02);")
+op('')

@@ -1,0 +1,10 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('head.html')
+r("#tc,#opt{display:flex;flex-direction:column;align-items:center;gap:12px}","")
+r(".kno b{position:absolute;inset:18%;",".kno b{position:absolute;inset:15%;");r(".kno img{position:absolute;left:36%;top:37%;width:28%;",".kno img{position:absolute;left:38%;top:40%;width:24%;")
+r("height:84px;width:104px;padding:0;font-size:16px","height:86px;width:104px;padding:0 0 9px;font-size:16px");r("#home .ic img{width:46px;height:46px;margin:0}","#home .ic img{width:42px;height:42px;margin:0}")
+r("#home .alt.ic{height:62px;width:82px}#home .ic img{width:32px;height:32px}","#home .alt.ic{height:62px;width:84px;padding:0 0 7px;font-size:13px!important}#home .ic img{width:30px;height:30px}#shop h2{display:none}")
+i=s.index("#pause>div{width:min(660px,100%);display:grid");j=s.index("#home .alt.ic{height:62px",i);G=s[i:j];s=s[:i]+s[j:]
+r("/* PC */\n","/* paramètres sur deux colonnes quand l'écran est large */\n@media(min-aspect-ratio:23/20){"+G.replace('width:min(660px,100%)','width:min(720px,100%)').replace('.kno{width:112px;height:112px}','').replace("#pause h2{grid-column:1/3;font-size:26px;padding:0}","#pause h2{grid-column:1/3}").replace("padding:20px 26px 16px","padding:26px 34px 24px").replace("gap:4px 18px","gap:8px 26px").replace(".rw>img,.tg img{width:42px;height:42px}.tg{height:42px}.tg i{width:70px;height:40px}.rw .lb{margin-bottom:1px}","").replace('#fps{display:none}','#fps,#cmd{display:none}')+"}\n/* PC */\n")
+r("#pause .alt{height:44px}#pause .go{height:48px;min-width:150px}","#pause>div{padding:18px 30px 14px;gap:3px 18px}#pause h2{font-size:26px;padding:0}.kno{width:112px;height:112px}#dash{gap:12px}.rw>img,.tg img{width:42px;height:42px}.tg{height:42px}.tg i{width:70px;height:40px}.rw .lb{margin-bottom:1px}#pause .alt{height:44px}#pause .go{height:48px;min-width:150px}")
+op('')

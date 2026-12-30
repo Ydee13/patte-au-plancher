@@ -1,0 +1,6 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:960,height:540});await p.waitForFunction(()=>game.gar,null,{timeout:60000});
+await p.evaluate(()=>game.setQ(0));await p.evaluate(()=>{window.__v=[];const b=()=>Array.from({length:18},()=>({pressed:false,value:0}));window.__g={id:'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:b(),vibrationActuator:{playEffect:(t,o)=>{__v.push(o.duration);return Promise.resolve('complete')}}};navigator.getGamepads=()=>[window.__g,null,null,null]});
+const tap=async i=>{await p.evaluate(i=>{__g.buttons[i]={pressed:true,value:1}},i);await p.waitForTimeout(350);await p.evaluate(i=>{__g.buttons[i]={pressed:false,value:0}},i);await p.waitForTimeout(350)};
+const st=()=>p.evaluate(()=>[document.body.dataset.ui,game.state,document.querySelector('.fo')?.textContent||document.querySelector('.fo')?.getAttribute('aria-label')].join(' / '));
+const D={u:12,d:13,l:14,r:15,x:0,o:1,opt:9,R1:5,L1:4};const seq=async q=>{for(const k of q.split(' ')){await tap(D[k]);console.log(k,await st())}};
+await S('gp0.png');await p.evaluate(()=>game.save.coins=900);await seq('l x');await S('gp1.png');await seq('d d r d x R1 r x R1 r r x x o l l x r r o');}

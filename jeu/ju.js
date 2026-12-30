@@ -1,0 +1,9 @@
+// saut : mesure image par image (caméra, voiture, programmes compilés, modèles envoyés à la carte)
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:300,height:200});await p.waitForFunction(()=>game.gar,null,{timeout:60000});for(const m of(process.env.MP||'neige,lagon,canyon,volcan').split(',')){await p.evaluate(m=>game.pick(m),m);await p.waitForFunction(m=>!game.busy&&game.save.map==m,m,{timeout:60000});await go();await p.waitForTimeout(1500);
+const js=await p.evaluate(()=>{game.freeze=true;return game.FT.jumps.map(j=>j.s)});
+for(const j of js){let k=0;while((await p.evaluate(()=>game.me.s%game.L))<j-40&&k++<700)await run(10);
+console.log(m,j,await p.evaluate(async()=>{const g=game,D=g.dbg,m=g.me,c=D.cam;const R0=D.R.render;const I=D.R.info,out=[];let py,pp,pl,v0,a0=[I.programs.length,I.memory.geometries,I.memory.textures];const V=()=>{const e=c.matrixWorld.elements;return Math.asin(-e[9])};let mx=[0,0,0],w=[];const ev=[];
+for(let i=0;i<230;i++){g.key.l=g.key.r=0;const n=g.N,t=g.T[(m.idx+Math.round(m.v*.5/(g.L/n)))%n],e=Math.atan2(t.x-m.x,t.z-m.z)-m.a,q=Math.atan2(Math.sin(e),Math.cos(e));g.key.l=q>.05?1:0;g.key.r=q<-.05?1:0;g.step(1/60);D.pose(m,1);D.camera(1/60,g.time);c.updateMatrixWorld();const y=c.position.y,pi=V(),cy=m.g.position.y;
+if(i>1){const dy=y-py,dp=(pi-pp)*57.3,dc=cy-pl;const jy=Math.abs(dy-(v0?v0[0]:dy)),jp=Math.abs(dp-(v0?v0[1]:dp)),jc=Math.abs(dc-(v0?v0[2]:dc));if(jy>.08||jp>.5||jc>.1)ev.push([i,m.air?'air':'sol','cam',jy.toFixed(2),'angle',jp.toFixed(1),'voit',jc.toFixed(2)].join(' '));v0=[dy,dp,dc]}py=y;pp=pi;pl=cy;
+if(i%6==0){const t0=performance.now();D.draw(g.time);const b=[I.programs.length,I.memory.geometries,I.memory.textures];if(b.some((v,k)=>v!==a0[k])){ev.push('  gpu '+a0+' -> '+b+' im '+i+(m.air?' air':'')+' '+Math.round(performance.now()-t0)+'ms');a0=b}}}
+return '\n '+ev.join('\n ')}))}}}

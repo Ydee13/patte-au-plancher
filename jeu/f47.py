@@ -1,0 +1,7 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p2.js')
+r("boltG=wGeo('bl_q'),boltMat=wMat('fan',{emissive:0x3a3a3a})","""boltG=(()=>{const g=wGeo('bl_q'),A=g.attributes,n=A.position.count,I=g.index.array,o=new THREE.BufferGeometry(),dup=(k,f)=>{const a=A[k].array,s=A[k].itemSize,b=new Float32Array(a.length*2);b.set(a);for(let i=0;i<n;i++)for(let j=0;j<s;j++)b[(n+i)*s+j]=f(i,j,a[i*s+j]);o.setAttribute(k,new THREE.BufferAttribute(b,s))};/* contour sombre : coque retournée */dup('position',(i,j,v)=>v+A.normal.array[i*3+j]*.055);dup('normal',(i,j,v)=>-v);dup('color',(i,j)=>[.012,.016,.06][j]);dup('mr',(i,j,v)=>j===1?.6:0);const J=new Uint32Array(I.length*2);J.set(I);for(let i=0;i<I.length;i+=3){J[I.length+i]=I[i]+n;J[I.length+i+1]=I[i+2]+n;J[I.length+i+2]=I[i+1]+n}o.setIndex(new THREE.BufferAttribute(J,1));return o})(),boltMat=wMat('fan',{side:THREE.FrontSide,transparent:true})""")
+r("frM=wMat('fan',{emissive:0x241a04})","frM=wMat('fan',{emissive:0x7a5206})")
+r("gl_FragColor=vec4(c*(1.05+b*.75)+vec3(1.)*(s*1.6+g*.22),clamp(.36+f*.42+b*.34+s+g*.10,0.,.95));","c*=c;float ed=smoothstep(.60,.675,max(min(e.x,e.y),max(min(e.y,e.z),min(e.x,e.z))));gl_FragColor=vec4(mix(c*1.05,vec3(1.5),ed*.8)+vec3(1.)*(s*1.6+g*.25),clamp(.44+f*.30+b*.16+ed*.4+s+g*.12,0.,.96));")
+r("boxI.renderOrder=6;","boxI.renderOrder=9;")
+op('')

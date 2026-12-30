@@ -22,4 +22,4 @@ P=rr(P,"lite:{value:0},tm","lite:{value:0},px:{value:new THREE.Vector2(1,1)},tm"
 f=lambda n:open(n).read().replace('/*MDL*/',open('/home/claude/bl/models.min.json').read()) if n=='p2.js' else open(n).read()
 p1=f('p1.js')
 if os.path.exists('th.json'):p1=rr(p1,"CZ=15,TH={};","CZ=15,TH="+f('th.json')+";")
-open('/home/claude/rallye/index.html','w').write(f('head.html')+A+p1+G+f('p2.js')+f('p2k.js')+C+f('p3.js')+f('p3h.js')+f('p3n.js')+P+Z+f('p35.js')+f('p4.js')+f('p45.js')+f('p5.js'))
+open('/home/claude/rallye/index.html','w').write(f('head.html')+A+p1+G+f('p2.js')+f('p2k.js')+f('p2g.js')+C+f('p3.js')+f('p3h.js')+f('p3m.js')+f('p3n.js')+P+Z+f('p35.js')+f('p4.js')+f('p45.js')+f('p5.js'))

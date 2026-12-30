@@ -1,0 +1,7 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p2.js')
+r("vec3 ta=TP(tR,1.),tb=TP(tR,3.1);","\n#ifdef LITE\nvec3 ta=TP(tR,1.6),tb=ta;\n#else\nvec3 ta=TP(tR,1.),tb=TP(tR,3.1);\n#endif\n")
+r("world.add(far$=new THREE.Mesh(g,new THREE.ShaderMaterial({side:THREE.DoubleSide,","world.add(far$=new THREE.Mesh(g,new THREE.ShaderMaterial({defines:ql<3?{LITE:1}:{},side:THREE.DoubleSide,")
+op('p5.js')
+r("if(world&&(o<3)!==(q<3)){","if(world&&(o<3)!==(q<3)){if(far$){far$.material.defines=q<3?{LITE:1}:{};far$.material.needsUpdate=true}")
+op('')

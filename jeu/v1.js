@@ -1,0 +1,2 @@
+module.exports=async({p,S,run,go})=>{for(const[m,v]of[['neige',[0,-52,-30,12]],['lagon',[0,50,-34,10]],['canyon',[0,-40,-75,20]],['volcan',[0,52,-35,11]]]){await p.evaluate(m=>game.pick(m),m);await p.waitForFunction(m=>!game.busy&&game.save.map==m,m,{timeout:90000});await p.evaluate(v=>{window.VW=v;document.getElementById('home').hidden=true},v);await p.waitForTimeout(900);await S('side_'+m+'.png')}
+await p.evaluate(()=>{window.VW=null});await (require('./a5.js'))({p,S,run,go})}

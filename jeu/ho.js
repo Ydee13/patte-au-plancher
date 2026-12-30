@@ -1,0 +1,4 @@
+module.exports=async({p,S})=>{const Z=[[390,780],[320,568],[780,360],[1280,720]];await p.evaluate(()=>{const a=document.querySelector('#acct');a.hidden=false;a.textContent='Compte'});
+for(let i=0;i<4;i++){await p.setViewportSize({width:Z[i][0],height:Z[i][1]});await p.waitForTimeout(900);await p.screenshot({path:`ho${i}.png`})}
+await p.setViewportSize({width:390,height:780});await p.evaluate(()=>document.querySelector('#acc').hidden=false);await p.click('[data-a=up]');await p.waitForTimeout(400);await p.screenshot({path:'ho4.png'});await p.click('#acx');await p.click('#bnet');await p.waitForTimeout(400);await p.screenshot({path:'ho5.png'});
+await p.evaluate(()=>{document.querySelector('#nsite').hidden=true;document.querySelector('#nmenu').hidden=false});await p.screenshot({path:'ho6.png'})}

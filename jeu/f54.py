@@ -1,0 +1,6 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p2g.js');r("n:1.9,h:1.0,r:[10.3,44],lo:.24,c:[.20,.31,.055],c2:[.46,.47,.13],tip:1.5","n:2.4,h:1.02,r:[10.3,44],lo:.22,c:[.115,.215,.030],c2:[.36,.38,.085],tip:1.75")
+r("let n=all?999:1;while(F.q.length&&n-->0){","const t0=performance.now();while(F.q.length&&(all||performance.now()-t0<1.6)){")
+op('p5.js');r("window.game={gd$,","window.game={gd$,herbe:()=>herbeStep(1),get hb(){return hb$},")
+op('lk.js');r("await p.waitForTimeout(1500);await S(","await p.waitForTimeout(500);await p.evaluate(()=>game.herbe());await p.waitForTimeout(1200);await S(")
+op('')

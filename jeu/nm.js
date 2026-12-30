@@ -1,0 +1,1 @@
+module.exports=async({p,S})=>{await p.waitForFunction(()=>game.gar&&!game.busy,null,{timeout:60000});await p.waitForTimeout(1500);await S('nm0.png');await p.setViewportSize({width:320,height:568});await p.waitForTimeout(2500);await S('nm1.png');await p.setViewportSize({width:1280,height:720});await p.waitForTimeout(3500);await S('nm2.png')}

@@ -1,0 +1,7 @@
+// temps de calcul (hors carte graphique) par image, sur chaque circuit
+module.exports=async({p,S,run,go})=>{for(const m of(process.env.MP||'ruines,neige,lagon,canyon,volcan').split(',')){await p.evaluate(m=>game.pick(m),m);await p.waitForFunction(m=>!game.busy&&game.save.map==m,m,{timeout:60000});await go();await run(300);
+console.log(m,await p.evaluate(()=>{const g=game,D=g.dbg;g.freeze=true;const P=WebGL2RenderingContext.prototype;let t=0,d=0,ub=0;const sv={};for(const n of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const f=P[n];sv[n]=f;P[n]=function(...a){d++;const c=n.startsWith('drawE')?a[1]:a[2];t+=c/3*(n.endsWith('Instanced')?a[a.length-1]:1)}}
+for(const n of['bufferSubData']){const f=P[n];sv[n]=f;P[n]=function(...a){ub+=(a[2]&&a[2].byteLength)||0}}
+const T=(n,f)=>{const a=performance.now();for(let i=0;i<n;i++)f(i);return((performance.now()-a)/n).toFixed(2)};
+const st=T(240,()=>g.step(1/60)),po=T(120,()=>g.cars.forEach(c=>D.pose(c,1)));t=d=ub=0;const dr=T(30,()=>D.draw(1));const t1=t/30,d1=d/30,u1=ub/30;t=d=0;const rf=T(24,()=>g.reflects());const r1=t/24,r2=d/24;const hb=T(60,i=>{D.cam.position.x+=.7;g.herbe1&&g.herbe1()});
+Object.assign(P,sv);let hn=0;if(g.hb)for(const o of g.hb.c.values())if(o&&o.visible)hn+=o.userData.n$;return `q${g.q[0]} calcul ${st} pose ${po} dessin ${dr} reflets ${rf} | triangles ${(t1/1000)|0}k + ${(r1/1000)|0}k, appels ${d1|0}+${r2|0}, envoi ${(u1/1024)|0}Ko, touffes ${hn}`}));await p.evaluate(()=>{game.freeze=false;document.getElementById('menu').click()})}}

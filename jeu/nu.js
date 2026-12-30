@@ -1,0 +1,6 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:390,height:844});await go();await p.evaluate(()=>{game.freeze=true;window.R0=game.dbg.R.render});
+console.log(await p.evaluate(()=>{const g=game,m=g.me;const s0=m.s;let off=0,sg={};for(let i=0;i<60*40;i++){g.key.l=g.key.r=g.key.b=0;g.step(1/60);if(Math.abs(m.o)>8.5)off++;sg[g.gd$.k]=(sg[g.gd$.k]||0)+1}return 'rien toucher 40 s : '+Math.round(m.s-s0)+' m, hors piste '+Math.round(off/24)+' %, panneau '+JSON.stringify(sg)+' o='+m.o.toFixed(1)}));
+await p.waitForTimeout(2500);await S('nu0.png');
+// demi-tour volontaire
+await p.evaluate(()=>game.begin());await p.waitForFunction(()=>game.state=='race',null,{timeout:60000});
+console.log(await p.evaluate(()=>{const g=game,m=g.me;const n=g.N;const L=[];let ph=0;for(let i=0;i<60*14;i++){const t=g.T[m.idx];const a=t.a+(i>120?Math.PI:0);const j=(m.idx+(i>120?-8:8)+n)%n,q=g.T[j];let e=Math.atan2(q.x-m.x,q.z-m.z)-m.a;e=Math.atan2(Math.sin(e),Math.cos(e));g.key.l=e>.05?1:0;g.key.r=e<-.05?1:0;g.step(1/60);if(i%60==0)L.push([Math.round(m.s),Math.cos(m.a-t.a).toFixed(1),g.gd$.k,m.o.toFixed(0)].join('/'))}g.key.l=g.key.r=0;return L.join('  ')}));await p.waitForTimeout(2500);await S('nu1.png')}

@@ -1,0 +1,2 @@
+module.exports=async({p,S,run,go})=>{await S('j0.png');await go();await run(420);await p.evaluate(()=>{game.freeze=true;const m=game.me;m.it='piege';});await S('j1.png');
+await p.evaluate(()=>{const g=game,m=g.me;for(const c of[g.cars[0],g.cars[1]]){}m.it='piege';g.use(m);g.freeze=false});await p.evaluate(()=>{const g=game,m=g.me;m.s-=0;g.freeze=true;m.it='comete';m.rl=0;g.use(m);for(let i=0;i<10;i++)g.step(1/60);m.it='comete'});await S('j2.png')}

@@ -1,0 +1,2 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:390,height:844});await p.waitForTimeout(3000);await S('vu0.png');await p.evaluate(m=>new Promise(r=>game.pick(m,r)),'ruines');await p.setViewportSize({width:844,height:390});await p.waitForTimeout(1500);await S('vu1.png');await go();
+await p.evaluate(()=>{const g=game;g.freeze=true});console.log(await run(900));await p.waitForTimeout(1500);await S('vu2.png');console.log(await run(260));await p.evaluate(()=>{game.herbe()});await p.waitForTimeout(1500);await S('vu3.png')}

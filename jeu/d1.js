@@ -1,0 +1,1 @@
+module.exports=async({p,S,run,go})=>{for(const m of['lagon','canyon','volcan','neige']){await p.evaluate(m=>game.pick(m),m);await p.waitForFunction(m=>!game.busy&&game.save.map==m,m,{timeout:90000});await S(m+'0.png');await go();await run(300);await p.waitForTimeout(2500);await S(m+'1.png');await p.evaluate(()=>document.getElementById('quit').click())}}
