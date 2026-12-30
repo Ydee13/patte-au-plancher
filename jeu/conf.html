@@ -35,7 +35,7 @@ Rien n'est vendu, et il n'y a ni publicité ni paiement.</p>
 <p>Les autres joueurs du salon voient ton pseudo, ta mascotte, ton véhicule et ta position dans la course. Ils ne voient pas ton adresse mail,
 et il n'y a pas de messagerie. Ne mets pas ton vrai nom dans ton pseudo. Le salon est effacé quand le dernier joueur s'en va.</p>
 <p>Tu n'as pas besoin de compte. Les appareils des joueurs se parlent directement : pour cela, ils échangent leur adresse IP, comme dans un appel vidéo.
-Le service PeerJS met les joueurs en relation, et peut faire passer les données de la course si la liaison directe ne marche pas. Une adresse IP peut donner une idée de la région où tu es : joue de préférence avec des gens que tu connais.</p>
+Le service PeerJS met les joueurs en relation. Si la liaison directe ne marche pas, les données de la course (pseudo, véhicule, positions) passent, chiffrées, par un service public de messagerie (EMQX ou HiveMQ). Une adresse IP peut donner une idée de la région où tu es : joue de préférence avec des gens que tu connais.</p>
 <h2>Les services utilisés</h2>
 <p>Le jeu est hébergé par GitHub Pages. Il charge une police chez Google Fonts, son moteur 3D chez jsDelivr et les comptes chez Google. Le jeu en ligne utilise aussi PeerJS et un serveur de Google pour relier les joueurs.
 Comme pour tout site, ces services reçoivent ton adresse IP quand la page se charge.</p>
