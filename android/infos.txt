@@ -1,0 +1,12 @@
+    versionCode=1 minSdk=26 targetSdk=37
+    versionName=1.0
+    usesNonSdkApi=false
+    signatures=PackageSignatures{1b6518c version:2, signatures:[25ec6c0b], past signatures:[]}
+    declared permissions:
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.VIBRATE
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.VIBRATE: granted=true
+      runtime permissions:
