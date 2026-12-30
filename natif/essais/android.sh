@@ -8,6 +8,8 @@ adb shell settings put system accelerometer_rotation 0
 adb shell settings put global hide_error_dialogs 1
 adb shell settings put secure immersive_mode_confirmations confirmed
 sleep 45
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher
+sleep 5; adb shell input keyevent 4; adb shell input tap $((540)) $((1235))
 adb install -r "$1"
 adb logcat -c
 adb shell am start -W -n me.angelovds.patteauplancher/.MainActivity
