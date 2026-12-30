@@ -2,7 +2,7 @@
 
 Le jeu : https://angelovds.me/patte-au-plancher/
 
-Jeu de course 3D arcade : 6 circuits, 3 coupes, loopings, drift, objets, 28 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.
+Jeu de course 3D arcade : 6 circuits, 3 coupes, loopings, drift, objets, 20 pouvoirs, 28 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.
 
 | | Téléphone | Clavier | Manette (PS5) |
 |---|---|---|---|
