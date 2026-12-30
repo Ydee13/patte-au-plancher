@@ -5,7 +5,7 @@ mkdir -p sortie/android
 adb wait-for-device
 adb shell settings put global window_animation_scale 0
 adb shell settings put system accelerometer_rotation 0
-adb shell settings put global hide_error_dialogs 1
+adb shell settings put global hide_error_dialogs 0
 adb shell settings put secure immersive_mode_confirmations confirmed
 sleep 45
 sleep 5
