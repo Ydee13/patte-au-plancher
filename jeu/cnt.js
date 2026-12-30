@@ -1,0 +1,1 @@
+module.exports=async({p})=>{for(const m of process.env.MP.split(',')){await p.evaluate(m=>new Promise(r=>game.pick(m,r)),m);console.log(m,JSON.stringify(await p.evaluate(()=>{const o={L:game.L|0};for(const s of game.spots)o[s[3]]=(o[s[3]]||0)+1;return o})))}}

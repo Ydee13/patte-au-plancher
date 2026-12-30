@@ -36,7 +36,7 @@ let own0=null;async function askOwner(u){try{let v;if(window.__fake)v=window.__f
 function onUser(u){user=u;del$=false;if(!u)setOwner(false);else askOwner(u);drawAcc();if(u&&db)pullSave();if(!u&&net)leave();if(u&&(back$||join$)&&(!$('acc').hidden||!$('online').hidden)){back$=0;openNet()}else if(!$('online').hidden)drawNet()}
 
 /* écran du compte */
-const dlg=id=>{for(const i of['acc','online','cups','inf'])$(i).hidden=i!==id;setFo(null);foS=''};
+const dlg=id=>{for(const i of['acc','online','cups','inf','pou','cir'])$(i).hidden=i!==id;setFo(null);foS=''};
 function drawAcc(){$('acct').textContent=user?myName():'Compte';$('acct').hidden=!netOK;$('ain').hidden=!!user;$('aon').hidden=!user;$('at').textContent=user?'Ton compte':mode$==='up'?'Créer un compte':'Connexion';press('atab',b=>b.dataset.a===mode$);$('anl').hidden=mode$!=='up';$('ago').textContent=mode$==='up'?'Créer mon compte':'Me connecter';$('apw').autocomplete=mode$==='up'?'new-password':'current-password';$('afo').hidden=mode$==='up';$('ade').textContent=del$?'Confirmer : tout supprimer':'Supprimer mon compte';if(user){$('awho').textContent=(user.email||'')+(owner?' (créateur : tout est débloqué)':'');if(document.activeElement!==$('apn'))$('apn').value=myName()}}
 function openAcc(){aMsg('');drawAcc();dlg('acc');loadFB().catch(()=>{})}
 $('acct').onclick=()=>{join$='';back$=0;openAcc()};$('acx').onclick=()=>{join$='';back$=0;dlg()};for(const b of $('atab').children)b.onclick=()=>{mode$=b.dataset.a;aMsg('');drawAcc()};
@@ -58,7 +58,7 @@ const boss$=()=>{const l=P$().find(q=>q[1].l);return l&&l[0]===net.uid};
 function openNet(){nMsg('');dlg('online');if(!netOK)return drawNet();loadFB().then(()=>{if(user&&join$){const c=join$;join$='';joinRoom(c)}else drawNet()}).catch(()=>{nMsg('Pas de connexion.',true);drawNet()});drawNet()}
 function drawNet(){const on=netOK&&user,L=!!net;$('nsite').hidden=netOK;$('ngate').hidden=!netOK||!!user;$('nmenu').hidden=!on||L;$('nroom').hidden=!L;$('nt').textContent=L?'Salon':'Jouer en ligne';if(!L)return;const l=P$(),b=boss$(),r=net.R;$('ncode').textContent=net.code;$('npub').textContent=r.pub?'Partie rapide : d’autres joueurs peuvent arriver':'Donne ce code à tes amis';
  $('nlist').innerHTML=l.map(([u,p])=>`<li><img src="${FACE(drvOK(p.c|0)?p.c|0:3).url}" alt=""><b>${esc(nick(p.n))}</b><span>${u===net.uid?'toi':p.l?'':'en course'}</span></li>`).join('')+`<li class="bot">${6-l.length?`+ ${6-l.length} robot${6-l.length>1?'s':''} pour compléter`:'Salon complet'}</li>`;
- press('nmap',q=>q.dataset.m===r.m);press('nlv',q=>+q.dataset.l===r.lv);for(const q of[...$('nmap').children,...$('nlv').children])q.disabled=!b;$('ngo').hidden=!b;const n=l.filter(q=>q[1].l).length;$('nwait').textContent=b?(n<2?'Tu peux attendre tes amis, ou partir tout de suite.':''):`${nick((l.find(q=>q[1].l)||[0,{}])[1].n)} lance la course`}
+ {const q=$('nmap').firstChild,m=MAPS.find(m=>m.id===r.m)||MAPS[0];q.firstChild.style.backgroundImage=`url(${TH(m.id)})`;q.lastChild.textContent=m.n}press('nlv',q=>+q.dataset.l===r.lv);for(const q of[...$('nmap').children,...$('nlv').children])q.disabled=!b;$('ngo').hidden=!b;const n=l.filter(q=>q[1].l).length;$('nwait').textContent=b?(n<2?'Tu peux attendre tes amis, ou partir tout de suite.':''):`${nick((l.find(q=>q[1].l)||[0,{}])[1].n)} lance la course`}
 const nFail=e=>{const p=/permission|denied/i.test(String(e&&(e.code||e.message)));if(net){const k=net;net=null;k.off.forEach(f=>f())}nMsg(p?'Le jeu en ligne n’est pas encore ouvert sur le serveur.':'Le serveur ne répond pas. Réessaie.',true);drawNet()};
 const tmo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('temps')),9000))]);
 function enter(code,j){net={code,uid:user.uid,P:{},R:{m:save.map,lv:1},j,off:[],rid:'',q:{},sent:0,beat:0,hold:0,lab:{}};const k=net;
@@ -109,7 +109,7 @@ let rol$=0,gap$=0;function netFrame(){const k=net,t=performance.now();if(!k||!k.
 const nv$=V();
 function toLobby(){const k=net;k.rid='';for(const q in k.lab)k.lab[q].remove();k.lab={};for(const c of cars){c.net=0;c.bot=0;c.kit=null;c.slot=null;c.nb=null}cast();net=null;home();net=k;db.set(R$('p/'+k.uid),mine$()).catch(()=>{});db.rm(R$('s/'+k.uid)).catch(()=>{});k.beat=0;dlg('online');drawNet()}
 
-$('nmap').innerHTML=MAPS.map(m=>`<button data-m="${m.id}">${m.n.split(' ')[0]}</button>`).join('');for(const b of $('nmap').children)b.onclick=()=>{if(net&&boss$())db.set(R$('o'),{...net.R,m:b.dataset.m}).catch(nFail)};
+$('nmap').innerHTML='<button><span></span><b></b></button>';$('nmap').firstChild.onclick=()=>{if(net&&boss$())circ$(i=>{dlg('online');db.set(R$('o'),{...net.R,m:i}).catch(nFail)},net.R.m)};$('cix').onclick=()=>dlg(net?'online':null);
 for(const b of $('nlv').children)b.onclick=()=>{if(net&&boss$())db.set(R$('o'),{...net.R,lv:+b.dataset.l}).catch(nFail)};
 $('bnet').onclick=openNet;$('nx').onclick=()=>{if(net)leave();join$='';dlg()};$('nacc').onclick=()=>{back$=1;openAcc()};
 $('nq').onclick=quick;$('nc').onclick=()=>makeRoom(false);$('nj').onsubmit=e=>{e.preventDefault();joinRoom($('nin').value)};$('ngo').onclick=launch;

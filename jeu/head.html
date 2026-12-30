@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Patte au Plancher</title>
-<meta name="claude:search" content="Patte au Plancher : jeu de course 3D jouable dans le navigateur : 6 circuits (vallée des ruines, ville néon, forêt enneigée, lagon tropical, canyon, volcan), 3 tours contre 5 voitures, loopings, sauts, tunnels, pont, karts, mascottes, planeurs, musique, drift, objets à lancer, turbos, pièces à ramasser, boutique de skins, 3 coupes avec trophées, mini-carte et classement final. Se joue au doigt, au clavier ou à la manette (PS5, PS4, Xbox). Arcade rally kart racing game with car skin shop.">
+<meta name="claude:search" content="Patte au Plancher : jeu de course 3D jouable dans le navigateur : 30 circuits (vallée des ruines, ville néon, forêt enneigée, lagon, canyon, volcan, manoir hanté, pays des bonbons, lune, fonds marins, château, grotte de cristal, voie lactée et bien d'autres), 3 tours contre 5 voitures, loopings, sauts, tunnels, pont, karts, mascottes, planeurs, musique, drift, objets à lancer, turbos, pièces à ramasser, boutique de skins, 11 coupes avec trophées, 20 pouvoirs, mini-carte et classement final. Se joue au doigt, au clavier ou à la manette (PS5, PS4, Xbox). Arcade rally kart racing game with car skin shop.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
 <style>
@@ -44,9 +44,12 @@ body[data-ctl=g] #kl,body[data-ctl=g] #kr,body[data-ctl=b] #stk{display:none}
 #pad button.on{transform:translateY(4px) scale(.94);filter:drop-shadow(0 2px 2px rgba(5,10,25,.7)) brightness(1.28)}#pad svg{display:none}
 .tip{position:absolute;margin:0;max-width:150px;padding:7px 11px;border-radius:12px;background:rgba(20,27,48,.82);font-size:14px;line-height:1.2;text-align:center;pointer-events:none;display:none}#zl .tip{left:calc(env(safe-area-inset-left) + 20px);bottom:calc(env(safe-area-inset-bottom) + 188px)}#zr .tip{right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 288px)}body.tips .tip{display:block;animation:kh 14s forwards}
 #ki{--c:#2f74ff;position:fixed;right:calc(env(safe-area-inset-right) + 34px);bottom:calc(env(safe-area-inset-bottom) + 174px);width:104px;height:104px;background:url(ui/slot2.webp) center/100% no-repeat;padding:0;filter:drop-shadow(0 6px 7px rgba(5,10,25,.55));z-index:2;overflow:visible}
-#ki i{position:absolute;inset:9%;border-radius:22%;overflow:hidden;display:block}#ki[data-i=turbo]{--c:#ff5a3a}#ki[data-i=comete]{--c:#ff9a1e}#ki[data-i=piege]{--c:#8e4bff}#ki[data-i=bulle]{--c:#27b8ff}#ki[data-i=onde]{--c:#ffcf2a}
+#ki i{position:absolute;inset:9%;border-radius:22%;overflow:hidden;display:block}#ki[data-i=turbo]{--c:#ff5a3a}#ki[data-i=comete]{--c:#ff9a1e}#ki[data-i=piege]{--c:#8e4bff}#ki[data-i=bulle]{--c:#27b8ff}#ki[data-i=onde]{--c:#ffcf2a}#ki[data-i=turbo3]{--c:#ff5a3a}#ki[data-i=comete3]{--c:#ff9a1e}#ki[data-i=orage]{--c:#5a6cff}#ki[data-i=glace]{--c:#2fc4ff}#ki[data-i=geant]{--c:#2fd27a}#ki[data-i=dore]{--c:#ff7a1e}#ki[data-i=aimant]{--c:#ffc52a}#ki[data-i=lait]{--c:#3f8dff}#ki[data-i=pelote]{--c:#8e4bff}#ki[data-i=fantome]{--c:#6a4bff}#ki[data-i=grappin]{--c:#19b48a}#ki[data-i=pilote]{--c:#ff4f8a}#ki[data-i=ressort]{--c:#2fd27a}#ki[data-i=poisson]{--c:#ff5a3a}#ki[data-i=creme]{--c:#ff6fae}
+#kin{position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;font:400 15px 'Lilita One',Inter,sans-serif;text-decoration:none;color:#fff;-webkit-text-stroke:4px #1b2440;paint-order:stroke fill;pointer-events:none}#kic{position:absolute;right:-7px;bottom:-5px;min-width:30px;padding:2px 6px;border-radius:14px;background:#ffcf2a;color:#3a1a00;border:3px solid #1b2440;font:400 17px/1 'Lilita One',Inter,sans-serif;pointer-events:none}#kic:empty{display:none}
+#creme{position:fixed;inset:-2% -2% auto;height:88%;pointer-events:none;z-index:1;background:url(ui/creme.webp) center top/100% 100% no-repeat;opacity:0;visibility:hidden}#creme.on{visibility:visible;animation:cre 4.5s forwards}@keyframes cre{0%{transform:scale(.5);opacity:0}4%{transform:scale(1.07);opacity:1}8%{transform:none;opacity:1}55%{transform:translateY(5vh) scaleY(1.06);opacity:.95}100%{transform:translateY(34vh) scaleY(1.35);opacity:0}}
+#pl{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 14px!important}#pl div{display:flex;align-items:center;gap:10px;text-align:left}#pl img{width:54px;height:54px;flex:none}#pl span{font:500 13px/1.25 Inter,system-ui,sans-serif;color:#d0d8ec}#pl b{display:block;font:400 17px 'Lilita One',Inter,sans-serif;color:#fff}#pou>div{width:min(780px,100%)}#pou{place-items:start center}#abx{display:flex;flex-wrap:wrap;justify-content:center}
 #ki img{display:block;width:112%;height:112%;margin:-6%}#ki .rou img{width:100%;margin:0}#ki.has{animation:kg 1.1s ease-in-out infinite}#ki.has i{background:radial-gradient(circle,#fff 0,var(--c) 58%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}#ki.has img{animation:kp .42s cubic-bezier(.2,1.7,.4,1)}
-#ki .rou{animation:kr .4s linear infinite}#ki .rou img{height:auto;aspect-ratio:1}#ki:active{transform:scale(.93)}
+#ki .rou{animation:kr 1.5s linear infinite}#ki .rou img{height:auto;aspect-ratio:1}#ki:active{transform:scale(.93)}
 @keyframes kp{0%{transform:scale(.2) rotate(-25deg)}100%{transform:none}}@keyframes kr{to{transform:translateY(-50%)}}@keyframes kg{0%,100%{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 5px 6px rgba(5,10,25,.5))}50%{filter:drop-shadow(0 0 16px var(--c)) drop-shadow(0 5px 6px rgba(5,10,25,.5))}}
 #spd{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 116px);text-align:left;padding-left:22px;pointer-events:none;font-size:26px;font-weight:800;font-style:italic;text-shadow:0 1px 6px rgba(20,20,50,.7);font-variant-numeric:tabular-nums}#spd small{font-size:13px;font-style:normal}
 #tools{position:fixed;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 176px)}
@@ -179,6 +182,14 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .col [data-new]::before{content:'Nouveau';position:absolute;left:3px;top:3px;z-index:1;font:400 11px 'Lilita One',Inter,sans-serif;padding:1px 6px;border-radius:8px;background:#e8243f;color:#fff;text-shadow:none}
+/* grille des circuits */
+.lig{display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap}#bcir{height:44px;font-size:16px;padding:0 16px}
+#cir>div{width:min(860px,100%)}#cil{display:grid!important;grid-template-columns:repeat(3,1fr);gap:9px!important;align-items:stretch!important}#cil h3{grid-column:1/-1;margin:8px 0 0;font:400 19px 'Lilita One',Inter,sans-serif;color:#ffd23a;text-align:left}#cil h3:first-child{margin-top:0}
+#cil button,#nmap button{display:block;padding:0;border:3px solid #7f8cab;border-radius:16px;overflow:hidden;background:#1c2542;color:#fff;text-align:center}#cil button[aria-pressed=true]{border-color:#ffd23a;box-shadow:0 0 0 2px #0b1228}#cil span,#nmap span{display:block;aspect-ratio:16/10;background:#33406a center/cover}#cil b,#nmap b{display:block;padding:5px 3px 6px;font:400 15px/1.05 'Lilita One',Inter,sans-serif}#cil button:hover{filter:brightness(1.13)}
+.dl #nmap{display:flex;background:none;border:0;border-image:none;box-shadow:none;padding:0}.dl #nmap button{height:auto!important;width:190px;border-image:none!important;background:#1c2542!important}#nmap span{aspect-ratio:16/7}
+@media(max-width:480px){#cil b{font-size:13px}#cil{gap:7px!important}#cir>div{padding:26px 16px 20px}}
+@media(max-height:560px) and (orientation:landscape){#cil{grid-template-columns:repeat(6,1fr)}#cil h3{display:none}#cir>div{width:min(860px,100%);padding:18px 22px 16px;gap:8px}#bcir{height:36px;font-size:14px}#lv{margin:0}.lig{margin:6px 0}#cl{display:grid!important;grid-template-columns:repeat(4,1fr)}#nmap button{width:150px}}
+@media(min-width:900px) and (min-height:561px){#cups>div{width:min(820px,100%)}#cl{display:grid!important;grid-template-columns:1fr 1fr}#cil{grid-template-columns:repeat(6,1fr)}#cil h3{display:none}}
 </style>
 </head>
 <body>
@@ -190,7 +201,7 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
 </div>
 <div id="msg" role="status"></div><div id="nua" role="alert"><i><img src="ui/nu_u.webp" alt=""></i><b></b></div>
 <div id="pad" hidden><div id="zl"><div id="stk" aria-hidden="true"><i></i><b></b></div><p class="tip">Glisse le pouce pour tourner</p><button id="kl" aria-label="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M16 3 5 12l11 9z"/></svg></button><button id="kr" aria-label="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M8 3l11 9L8 21z"/></svg></button></div><div id="zr"><p class="tip">Garde appuyé pour déraper</p><button id="kb">Drift</button></div></div>
-<button id="ki" aria-label="Utiliser l’objet" hidden><i></i><kbd id="kit">Espace</kbd></button>
+<button id="ki" aria-label="Utiliser l’objet" hidden><i></i><em id="kic"></em><u id="kin"></u><kbd id="kit">Espace</kbd></button><div id="creme"></div>
 <div id="tools" hidden><button id="pz">Pause</button></div>
 <div id="keys" aria-hidden="true"></div>
 <section id="pause" hidden role="dialog" aria-labelledby="pt"><div>
@@ -201,14 +212,14 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
  <div id="tgs"><button class="tg" id="fs" aria-pressed="false"><img src="ui/u_plein.webp" alt="">Plein écran<i></i></button><button class="tg" id="vib" hidden aria-pressed="true"><img src="ui/u_vib.webp" alt="">Vibrations<i></i></button></div>
  <p id="fps"></p><div id="cmd"></div>
  <div class="btns"><button class="alt red" id="quit">Quitter</button><button class="alt" id="redo">Recommencer</button></div>
- <button class="go" id="resume">Reprendre</button><button class="lk" id="abt">À propos et confidentialité</button>
+ <button class="go" id="resume">Reprendre</button><div id="abx"><button class="lk" id="bpou">Les 20 pouvoirs</button><button class="lk" id="abt">À propos et confidentialité</button></div>
 </div></section>
 <section class="scr" id="home">
  <div id="top"><div class="pill"><i class="coin"></i><span class="w">0</span></div><button class="pill" id="acct" hidden>Compte</button></div>
  <h1 class="logo"><span>Patte</span> <span>au plancher</span></h1><p id="how"></p>
  <div class="sp"></div>
  <div class="strip" id="maps" role="group" aria-label="Circuit"></div>
- <div id="lv" role="group" aria-label="Difficulté"><button data-l="0">Facile</button><button data-l="1">Normal</button><button data-l="2">Difficile</button></div>
+ <div class="lig"><button class="alt" id="bcir">Voir les 30 circuits</button><div id="lv" role="group" aria-label="Difficulté"><button data-l="0">Facile</button><button data-l="1">Normal</button><button data-l="2">Difficile</button></div></div>
  <div class="btns"><button class="alt ic" id="set"><img src="ui/u_rouage.webp" alt="">Réglages</button><button class="alt ic" id="toshop"><img src="ui/u_cle.webp" alt="">Boutique</button><button class="alt ic" id="bcup"><img src="ui/u_or.webp" alt="">Coupes</button><button class="alt ic" id="bnet"><img src="ui/u_globe.webp" alt="">En ligne</button><button class="go" id="start"><img src="ui/u_drap.webp" alt="">Démarrer</button></div>
 </section>
 <section class="dl" id="acc" hidden role="dialog" aria-labelledby="at"><div>
@@ -236,6 +247,12 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
 <section class="dl" id="cups" hidden role="dialog" aria-labelledby="ct"><div>
  <h2 id="ct">Coupes</h2><p>Trois courses de suite, et des points à chaque arrivée.</p>
  <div id="cl"></div><button class="alt" id="cx">Retour</button>
+</div></section>
+<section class="dl" id="cir" hidden role="dialog" aria-labelledby="cit"><div>
+ <h2 id="cit">Circuits</h2><div id="cil"></div><button class="alt" id="cix">Retour</button>
+</div></section>
+<section class="dl" id="pou" hidden role="dialog" aria-labelledby="pt2"><div>
+ <h2 id="pt2">Les pouvoirs</h2><p>Casse un cube mystère pour en trouver un.</p><div id="pl"></div><button class="alt" id="px">Retour</button>
 </div></section>
 <section class="dl" id="inf" hidden role="dialog" aria-labelledby="it"><div>
  <h2 id="it">À propos</h2>

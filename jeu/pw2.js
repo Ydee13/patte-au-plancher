@@ -1,0 +1,11 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:760,height:360});await p.evaluate(m=>new Promise(r=>game.pick(m,r)),'lagon');await go();await run(500);
+const sh=async f=>{await p.evaluate(()=>{game.freeze=true});await p.waitForTimeout(600);await p.screenshot({path:f});await p.evaluate(()=>{game.freeze=false})};
+const clr=()=>p.evaluate(()=>{for(const c of game.cars){for(const q of['spT','inv','gel','ora','geant','dore','pil','fan','flou','aim','sh'])c[q]=0;c.gra=null;c.it=null;c.rl=0;c.ut=99}game.traps.length=game.shots.length=0});
+// moi devant : un robot lance sur moi
+await clr();await p.evaluate(()=>{const g=game,m=g.me;g.cars.filter(c=>c!==m).forEach((c,i)=>{c.s=m.s-14-i*8;g.dbg&&0});const c=g.cars.find(c=>c!==m);g.act(c,'glace')});console.log(await run(60),await p.evaluate(()=>['gel',game.me.gel,game.shots.length].join()));await sh('pv0.png');
+await run(120);await clr();await p.evaluate(()=>{const g=game,c=g.cars.find(c=>c!==g.me);c.s=g.me.s-30;g.act(c,'creme')});await run(25);await p.waitForTimeout(700);await sh('pv1.png');
+await clr();await p.evaluate(()=>{const g=game,c=g.cars.find(c=>c!==g.me);g.act(c,'orage')});await run(30);await sh('pv2.png');
+await run(100);await clr();await p.evaluate(()=>{const g=game,m=g.me,c=g.cars.find(c=>c!==m);g.traps.push({k:'lait',x:m.x+Math.sin(m.a)*13+Math.cos(m.a)*2.6,y:m.y,z:m.z+Math.cos(m.a)*13-Math.sin(m.a)*2.6,own:c,t:0,l:20});g.traps.push({x:m.x+Math.sin(m.a)*13-Math.cos(m.a)*3,y:m.y,z:m.z+Math.cos(m.a)*13+Math.sin(m.a)*3,own:c,t:0})});await run(3);await sh('pv3.png');
+await clr();await p.evaluate(()=>{const g=game,m=g.me;const c=g.cars.find(c=>c!==m);const s=m.s+26,N=g.N,L=g.L,i=Math.round(((s%L+L)%L)/L*N)%N,t=g.T[i];Object.assign(c,{s,o:3,x:t.x+Math.cos(t.a)*3,z:t.z-Math.sin(t.a)*3,a:t.a,idx:i,gy:null,vx:Math.sin(t.a)*40,vz:Math.cos(t.a)*40});g.give(m,'grappin');g.use(m)});await run(14);await sh('pv4.png');
+await p.evaluate(()=>{const g=game;for(const c of g.cars)c.inv=9;g.give(g.me,'poisson');g.use(g.me)});await run(72);await p.evaluate(()=>{game.freeze=true});await p.waitForTimeout(250);await p.screenshot({path:'pv5.png'});await p.evaluate(()=>{game.freeze=false;game.give(game.me,'comete3')});await run(2);await sh('pv6.png');
+await p.evaluate(()=>{game.pause(true);document.getElementById('bpou').click()});await S('pv7.png')}

@@ -1,0 +1,1 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:760,height:360});await go();await run(300);await p.evaluate(()=>{game.freeze=true;game.me.flou=60});await p.addStyleTag({content:'#creme.on{animation:none!important;opacity:.95!important}'});await p.waitForTimeout(500);await p.screenshot({path:'pv_creme.png'})}

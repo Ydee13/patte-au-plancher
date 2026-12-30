@@ -1,0 +1,2 @@
+for m in $1; do d=vm_$m; for i in 1 2; do rm -f vm?.png vm??.png; MP=$m N=${2:-3} D=1 timeout 170 node g.js vm.js 2>&1 | grep -aE "^\{|PE|ERROR:|^ERR|imeout" | cut -c1-160 | head -6; ls vm0.png >/dev/null 2>&1 && break; done; python3 planche.py 'vm*.png' 3 >/dev/null; python3 -c "
+from PIL import Image;i=Image.open('pl.jpg');i.resize((i.width*7//10,i.height*7//10),3).save('pl_$m.jpg',quality=84)"; done; echo DONE

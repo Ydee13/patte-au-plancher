@@ -1,0 +1,1 @@
+module.exports=async({p,S,run,go})=>{await p.setViewportSize({width:760,height:360});await go();await run(500);await p.evaluate(()=>{game.me.flou=4.5});await p.waitForTimeout(1500);await p.waitForTimeout(300);await p.screenshot({path:'pv_creme.png'})}

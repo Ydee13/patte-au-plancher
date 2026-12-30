@@ -1,0 +1,7 @@
+// vues d'un circuit : MP=id
+module.exports=async({p,S,run,go})=>{p.on('pageerror',e=>console.log('PE',e.message.slice(0,300)));const m=process.env.MP;await p.setViewportSize({width:800,height:450});await p.evaluate(()=>{game.setQ(3);document.querySelectorAll('body>*:not(canvas)').forEach(e=>e.style.visibility='hidden')});await p.evaluate(m=>new Promise(r=>game.pick(m,r)),m);
+const I=await p.evaluate(()=>{const g=game;return{L:g.L|0,l:g.FT.loops.map(l=>l.s),j:g.FT.jumps.map(j=>j.s),hz:g.hz.map(h=>h.s|0),sp:g.spots.map(s=>[s[3],s[0]|0,s[1]|0])}});console.log(JSON.stringify(I).slice(0,900));
+await p.evaluate(()=>{game.freeze=true});let k=0;const F=async(v)=>{await p.evaluate(v=>{game.view=v},v);await p.waitForTimeout(350);await p.evaluate(()=>game.herbe());await p.waitForTimeout(900);await p.screenshot({path:`vm${k++}.png`,timeout:90000})};
+const pr=process.env.PR;const seen={};for(const s of I.sp)(seen[s[0]]=seen[s[0]]||s);
+if(pr!=='0')for(const n in seen){const s=seen[n];const v=await p.evaluate(s=>{const g=game,T=g.T;let b=null,d=1e9;for(const t of T){const q=Math.hypot(t.x-s[1],t.z-s[2]);if(q<d){d=q;b=t}}const u=(b.x-s[1])/d,w=(b.z-s[2])/d,R=Math.min(d,{py_pyramide:44}[s[0]]||24);return[s[1]+u*R+w*5,g.E(b.x,b.z)+4.2,s[2]+w*R-u*5,s[1],g.E(b.x,b.z)+4,s[2]]},s);await F(v)}
+const N=+(process.env.N||4);for(let i=0;i<N;i++){const s=I.L*(i+.35)/N;const v=await p.evaluate(s=>{const g=game,N=g.N,T=g.T,i=Math.round(s/g.L*N)%N,t=T[i],j=T[(i+16)%N];return[t.x,g.E(t.x,t.z)+(t.h||0)+3.4,t.z,j.x,g.E(j.x,j.z)+(j.h||0)+2.6,j.z]},s);await F(v)}}

@@ -20,6 +20,6 @@ P=rr(P,"void main(){float n=h(gl_FragCoord","uniform vec2 px;\n// agrandissement
 P=rr(P,"U.as.value=cam.aspect;","U.as.value=cam.aspect;U.px.value.set(1/w,1/h);")
 P=rr(P,"lite:{value:0},tm","lite:{value:0},px:{value:new THREE.Vector2(1,1)},tm")
 f=lambda n:open(n).read().replace('/*MDL*/',open('/home/claude/bl/models.min.json').read()) if n=='p2.js' else open(n).read()
-p1=f('p1.js')
-if os.path.exists('th.json'):p1=rr(p1,"CZ=15,TH={};","CZ=15,TH="+f('th.json')+";")
-open('/home/claude/rallye/index.html','w').write(f('head.html')+A+p1+G+f('p2.js')+f('p2k.js')+f('p2g.js')+C+f('p3.js')+f('p3h.js')+f('p3m.js')+f('p3n.js')+P+Z+f('p35.js')+f('p4.js')+f('p45.js')+f('p5.js'))
+import subprocess;subprocess.run(['python3','maps2.py'],check=True);p1=f('p1.js');assert p1.count("let M,T,L,DS,curve,mb$='';")==1
+_i=p1.index('const E0=');_j=p1.index('\nconst mod=',_i);p1=p1[:_j]+'\n'+f('maps2.js')+p1[_j:]
+open('/home/claude/rallye/index.html','w').write(f('head.html')+A+p1+G+f('p2.js')+f('p2k.js')+f('p2g.js')+C+f('p3.js')+f('p3h.js')+f('p3m.js')+f('p3n.js')+P+Z+f('p35.js')+f('sco2.js')+f('p4.js')+f('p45.js')+f('p5.js'))

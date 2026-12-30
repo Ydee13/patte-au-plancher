@@ -1,0 +1,6 @@
+exec(open('f24.py').read().split("op('p1.js')")[0])
+op('p4.js')
+r("let to=0;el.addEventListener('scroll',()=>{if(tab$!=='g'||state!=='shop')return;","let to=0;el.addEventListener('scroll',()=>{if(tab$!=='g'||state!=='shop'||performance.now()<rs$)return;")
+r("function choose(c,i){","/* quand on tourne le téléphone, les colonnes se recalent sur les pièces choisies */\naddEventListener('resize',()=>{if(state!=='shop')return;rs$=performance.now()+700;for(const d of[0,120,450])setTimeout(()=>{if(state==='shop'&&tab$==='g')center$()},d)});\nfunction choose(c,i){")
+r("let gs=['kart','sport','voile'],gl$=0,tab$='g';","let gs=['kart','sport','voile'],gl$=0,tab$='g',rs$=0;")
+op('')
