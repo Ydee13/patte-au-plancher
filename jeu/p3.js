@@ -63,7 +63,7 @@ const haloG=r=>wGeo('halo').scale(r,r,r).rotateZ(PI/2);const hovM=new THREE.Mesh
 const gWing=wGeo('glider'),mWing=wMat('fan',{emissive:0x1c1c20});
 const cars=PL.map((d,i)=>{const g=new THREE.Group(),b=new THREE.Group();const tk=new THREE.Group(),ti=new THREE.Group();g.add(tk);tk.add(ti);tk.position.y=.6;ti.position.y=-.6;ti.add(b);const br=new THREE.Group(),bk=new THREE.Group();b.add(br,bk);const red=new THREE.MeshBasicMaterial({color:0xff2a1c}),pu={pc:{value:new THREE.Color('#fff')},pid:{value:0}},paint=snowy(new THREE.MeshStandardMaterial({color:d.c,roughness:.24,envMapIntensity:1,vertexColors:true,side:THREE.DoubleSide}),1,pu);
  const add=(ge,m,sh)=>{const q=new THREE.Mesh(ge,m);q.castShadow=!!sh;br.add(q);return q};
- const lo=d.me?'':'L',KG=CG['kart'+lo],RG=CG['rally'+lo],WG=CG['wheel'+lo].body,glowM=new THREE.MeshBasicMaterial({color:0x331005,side:THREE.DoubleSide});
+ const lo=d.me&&!ECO?'':'L',KG=CG['kart'+lo],RG=CG['rally'+lo],WG=CG['wheel'+lo].body,glowM=new THREE.MeshBasicMaterial({color:0x331005,side:THREE.DoubleSide});
  add(RG.paint,paint,1).receiveShadow=true;add(RG.body,mBody,1);add(RG.glass,mGl2);add(RG.red,red);add(RG.lamp,mLamp);add(RG.glow,glowM);const cap=add(gRoof,mRoof);cap.visible=false;
  const ao=new THREE.Mesh(aoG,aoM);ao.position.y=.05;ao.renderOrder=1;g.add(ao);
  const pm=plate(d.no);let q=add(new THREE.PlaneGeometry(.52,.32),pm);q.position.set(0,.83,-2.09);q.rotation.y=PI;for(const k of[1,-1]){q=add(new THREE.PlaneGeometry(.7,.44),pm);q.position.set(k*.892,.74,-.1);q.rotation.y=k*PI/2}
@@ -81,7 +81,7 @@ const me=cars.find(c=>c.me);
 if(!save.veh)save.veh='kart';if(!(save.chr>=0&&save.chr<CHR.length))save.chr=3;
 /* rivaux lointains : modèles simplifiés */
 for(const c of cars){c.lods=[];c.far=false}
-function lodCars(){const p=cam.position,D=[9,13,20,34][ql];for(const c of cars){const d=c.g.position.distanceTo(p),f=!c.me&&(state==='race'||state==='grid')&&d>(c.far?D-1.5:D);c.far=f;for(const[m,a,b]of c.lods)m.geometry=f?b:a;for(const[m,a,b]of drv(c.ch0).lod)m.geometry=f?b:a}}
+function lodCars(){const p=cam.position,D=ECO?0:[9,13,20,34][ql];for(const c of cars){const d=c.g.position.distanceTo(p),f=!c.me&&(state==='race'||state==='grid')&&d>(c.far?D-1.5:D);c.far=f;for(const[m,a,b]of c.lods)m.geometry=f?b:a;for(const[m,a,b]of drv(c.ch0).lod)m.geometry=f?b:a}}
 for(const c of cars)c.g.traverse(o=>{if(o!==c.ao)o.layers.enable(1)});
 // place un pilote dans chaque voiture ; jamais deux fois le même
 function seats(L){const used=new Set();L=L.map(n=>{if(!drvOK(n)||used.has(n)){n=0;while(used.has(n)||!drvOK(n))n++}used.add(n);return n});for(const c of cars)if(c.drv)c.bk.remove(c.drv);cars.forEach((c,i)=>{const n=L[i],D=drv(n);c.ch0=n;c.bk.add(D.d);c.drv=D.d;c.hd=D.h;if(c!==me){c.n=CHR[n].n;c.c=CHR[n].c;c.paint.color.set(c.c);c.wing.setColorAt(0,new THREE.Color(c.c));c.wing.instanceColor.needsUpdate=true}})}
@@ -141,7 +141,9 @@ const TV=[.02,.09,.05,1.4,.10];function tune(c){const s=statOf(c.eq.v,c.eq.w,c.e
 // chaque robot tire une voiture, des roues et un parachute (même tirage chez tous les joueurs en ligne)
 function draws(L,seed){let h=2166136261;for(const x of String(seed))h=Math.imul(h^x.charCodeAt(0),16777619);const R=()=>{h=Math.imul(h^h>>>15,2246822507)+0x9e3779b9|0;return((h^h>>>13)>>>0)/4294967296},mix=A=>{A=A.map(p=>p.id);for(let i=A.length-1;i>0;i--){const j=floor(R()*(i+1));[A[i],A[j]]=[A[j],A[i]]}return A.filter(x=>gar2||!cgNew(x))},used=new Set(cars.filter(c=>!L.includes(c)).map(c=>(c===me?save.veh:(c.kit||[])[0]))),v=mix(VEH).filter(x=>!used.has(x)),w=mix(WHE),g=mix(GLI);L.forEach((c,i)=>c.kit=[v[i],w[i],g[i]])}
 function outfit(v=save.veh,w=save.wh,g=save.gl){equip(me,v,w,g);for(const c of cars)if(c!==me)equip(c,...(c.kit||KIT[c.ch0%6]));wear(state==='shop'?shopSkin():save.skin);if(M)U0.da.value=dirtA()}
-function loadGarage(){const put=(f,ok)=>{const s=document.createElement('script');s.src=f;s.onload=()=>{Object.assign(CARS,GAR.cars);Object.assign(WLD,GAR.wld);ok();if(state==='home'){cast();outfit()}else if(state==='shop'){pilots();cast(selP());preview()}else garLate=true};document.head.append(s)};put('garage.js',()=>{garOK=true;put('garage2.js',()=>put('garage3.js',()=>{gar2=true}))})}
+function loadGarage(){const put=(f,ok)=>{const s=document.createElement('script');s.src=f;s.onload=()=>{Object.assign(CARS,GAR.cars);Object.assign(WLD,GAR.wld);ok();if(state==='home'){cast();outfit()}else if(state==='shop'){pilots();cast(selP());preview()}else garLate=true};document.head.append(s)};const suite=()=>put('garage2.js',()=>put('garage3.js',()=>{gar2=true}));put('garage.js',()=>{garOK=true;if(ECO&&drvOK(save.chr)&&![save.veh,save.wh,save.gl].some(cgNew))suite$=suite;else suite()})}
+// mode léger : les objets les plus lourds n'arrivent que si on ouvre la boutique
+let suite$=null;const garSuite=()=>{if(suite$){const f=suite$;suite$=null;f()}};
 let garLate=false;
 function wear(id){const k=SKINS.find(s=>s.id===id)||SKINS[0],m=me.paint;m.color.set(id==='rallye'?(VEH.find(v=>v.id===me.eq.v)||k).c:k.c);m.metalness=k.m||0;m.roughness=k.r||.24;m.envMapIntensity=k.e||1;me.pu.pc.value.set(k.c2);me.pu.pid.value=k.p;me.c='#f59a12'}
 

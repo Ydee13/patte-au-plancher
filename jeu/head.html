@@ -190,6 +190,8 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
 @media(max-width:480px){#cil b{font-size:13px}#cil{gap:7px!important}#cir>div{padding:26px 16px 20px}}
 @media(max-height:560px) and (orientation:landscape){#cil{grid-template-columns:repeat(6,1fr)}#cil h3{display:none}#cir>div{width:min(860px,100%);padding:18px 22px 16px;gap:8px}#bcir{height:36px;font-size:14px}#lv{margin:0}.lig{margin:6px 0}#cl{display:grid!important;grid-template-columns:repeat(4,1fr)}#nmap button{width:150px}}
 @media(min-width:900px) and (min-height:561px){#cups>div{width:min(820px,100%)}#cl{display:grid!important;grid-template-columns:1fr 1fr}#cil{grid-template-columns:repeat(6,1fr)}#cil h3{display:none}}
+.eco #hud *,.eco #hud,.eco #home *,.eco .nt,.eco #pad *,.eco .btn,.eco .dl *{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.eco #home *,.eco #hud *{animation:none!important}
 </style>
 </head>
 <body>
@@ -207,7 +209,7 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
 <section id="pause" hidden role="dialog" aria-labelledby="pt"><div>
  <h2 id="pt">Pause</h2>
  <div id="dash"><div class="kn"><button id="kvm" class="kno" role="slider" aria-label="Volume de la musique" aria-valuemin="0" aria-valuemax="10"><i></i><b></b><img src="ui/u_note.webp" alt=""></button><span>Musique <em></em></span></div><div class="kn"><button id="kvf" class="kno" role="slider" aria-label="Volume des bruitages" aria-valuemin="0" aria-valuemax="10"><i></i><b></b><img src="ui/u_hp.webp" alt=""></button><span>Bruitages <em></em></span></div></div>
- <div class="rw"><img src="ui/u_diam.webp" alt=""><div><span class="lb">Qualité de l’image</span><div id="ql" class="sg" role="group" aria-label="Qualité de l’image"><button data-q="-1">Auto</button><button data-q="1">Fluide</button><button data-q="2">Normale</button><button data-q="3">Belle</button></div></div></div>
+ <div class="rw"><img src="ui/u_diam.webp" alt=""><div><span class="lb">Qualité de l’image</span><div id="ql" class="sg" role="group" aria-label="Qualité de l’image"><button data-q="-1">Auto</button><button data-q="0">Léger</button><button data-q="1">Fluide</button><button data-q="2">Normale</button><button data-q="3">Belle</button></div></div></div>
  <div class="rw" id="tc"><img src="ui/u_doigt.webp" alt=""><div><span class="lb">Tourner au doigt</span><div id="ctl" class="sg" role="group" aria-label="Tourner au doigt"><button data-c="g">Glisser</button><button data-c="b">Flèches</button></div></div></div>
  <div id="tgs"><button class="tg" id="fs" aria-pressed="false"><img src="ui/u_plein.webp" alt="">Plein écran<i></i></button><button class="tg" id="vib" hidden aria-pressed="true"><img src="ui/u_vib.webp" alt="">Vibrations<i></i></button></div>
  <p id="fps"></p><div id="cmd"></div>
@@ -239,7 +241,7 @@ body:not([data-ui=t])[data-scr=race] #keys{display:flex;gap:8px 18px;position:fi
  <h2 id="nt">Jouer en ligne</h2>
  <div id="nsite" hidden><p>Le jeu en ligne et les comptes marchent sur le site du jeu.</p><a class="go" href="https://angelovds.me/patte-au-plancher/">Ouvrir le site</a></div>
  <div id="ngate" hidden><p>Il faut un compte pour jouer avec d’autres personnes. C’est gratuit.</p><button class="go" id="nacc">Me connecter</button></div>
- <div id="nmenu" hidden><button class="go" id="nq">Partie rapide</button><button class="alt" id="nc">Créer un salon privé</button><form id="nj"><label>Code d’un ami<input id="nin" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label><button class="alt">Rejoindre</button></form></div>
+ <div id="nmenu" hidden><label>Ton pseudo<input id="npn" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Joueur"></label><button class="go" id="nq">Partie rapide</button><button class="alt" id="nc">Créer un salon privé</button><form id="nj"><label>Code d’un ami<input id="nin" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label><button class="alt">Rejoindre</button></form></div>
  <div id="nroom" hidden><span id="npub"></span><div id="ncr"><b id="ncode"></b><button class="alt" id="nsh">Inviter</button></div><ul id="nlist"></ul>
   <div id="nmap" class="sg" role="group" aria-label="Circuit"></div><div id="nlv" class="sg" role="group" aria-label="Niveau des robots"><button data-l="0">Facile</button><button data-l="1">Normal</button><button data-l="2">Difficile</button></div><p id="nwait"></p><button class="go" id="ngo">Lancer la course</button></div>
  <p id="nm" role="status"></p><button class="alt" id="nx">Quitter</button>
