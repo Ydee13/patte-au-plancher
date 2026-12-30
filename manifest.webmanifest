@@ -1,7 +1,7 @@
 {
   "name": "Patte au Plancher",
   "short_name": "Patte",
-  "description": "Jeu de course 3D arcade : 4 circuits, loopings, drift, objets, 20 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.",
+  "description": "Jeu de course 3D arcade : 5 circuits, loopings, drift, objets, 20 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.",
   "lang": "fr",
   "id": "./",
   "start_url": "./",
