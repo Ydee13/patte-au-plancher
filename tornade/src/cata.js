@@ -115,6 +115,6 @@ export async function cata(scene,Q,D){
    if(k===4){mu.u.lit.value.setRGB(1.02,1.0,.98);mu.u.omb.value.setRGB(.17,.25,.40);mu.u.feu.value.setRGB(0,0,0);mu.u.haut.value=58;mu.u.cr.value=1.1}
    U.front.value.w=k===1?28:k===2?74:58;if(k===0||k===3)U.front.value.set(0,1,-1e6,30);if(k!==2)U.volc.value.w=0;if(k){U.tor.value.set(1e5,1e5,300,1)}E.gouf=-1e6;U.gouf.value=-1e6;for(const f of E.fiss)f.set(-1e6,2.4,1,0);E.fin.y=k===1?24:0},
   tomber(x,z){const o=eP[en++%NC];o.t=0;o.s=rn(3.4,1);o.p.set(x,sol0(x,z)-.1,z);o.r.set(0,rn(6),0);o.w.set(rn(2.4,-2.4),rn(1,-1),rn(2.4,-2.4));o.v=rn(1.5)},
-  maj(cam,dt,t,P){const k=this.th;if(k===2||k===4)mu.maj(cam);if(k===1)va.maj(cam);if(k===4)mo.position.set(cam.position.x,0,cam.position.z);
-   if(k===2){const x=R(P.z)+470,z=P.z*.72+900;vo.G.position.set(x,-8,z);const v=V(x-cam.position.x,230-cam.position.y,z-cam.position.z).normalize();U.volc.value.set(v.x,v.z,v.y,1);vo.maj(t)}},
+  maj(cam,dt,t,P){if(this.th===2||this.th===4)mu.u.haut.value=U.front.value.w;const k=this.th;if(k===2||k===4)mu.maj(cam);if(k===1)va.maj(cam);if(k===4)mo.position.set(cam.position.x,0,cam.position.z);
+   if(k===2){const x=R(P.z)+150,z=P.z*.94-900;vo.G.position.set(x,-8,z);const v=V(x-cam.position.x,230-cam.position.y,z-cam.position.z).normalize();U.volc.value.set(v.x,v.z,v.y,1);vo.maj(t)}},
   pas(dt,z,av,ev){fo.maj(z);vi.maj(z,dt,av,ev);if(this.th===3){let ch=0;for(let i=0;i<NC;i++){const o=eP[i];if(o.t>5)continue;o.t+=dt;o.v+=13*dt;o.p.y-=o.v*dt;o.r.addScaledVector(o.w,dt);M.compose(o.p,q.setFromEuler(e.set(o.r.x,o.r.y,o.r.z)),V(o.s,1,o.s*.8));if(o.t>5)M.makeScale(0,0,0);eb.setMatrixAt(i,M);ch=1}if(ch)eb.instanceMatrix.needsUpdate=true}}}}

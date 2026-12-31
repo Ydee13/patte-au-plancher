@@ -1,0 +1,1 @@
+module.exports=async({p,av,S})=>{for(const L of[[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3,3]]){await p.evaluate(async L=>{jeu.sv.lv=L.slice();jeu.PC.installe(L);await jeu.menu(4);await jeu.garage()},L);for(const[a,n]of[[.6,'a'],[2.5,'b']]){await p.evaluate(a=>{jeu.S.vue=a;jeu.S.va=a;document.getElementById('gar').style.visibility='hidden'},a);await av(2);await S('k'+L[0]+n)}}}
