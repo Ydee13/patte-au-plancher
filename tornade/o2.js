@@ -1,0 +1,4 @@
+module.exports=async({p})=>{const f=async n=>{const t=Date.now();await p.goto('http://localhost:8110/index.html');await p.waitForFunction(()=>window.jeu,null,{timeout:200000});console.log(n,(Date.now()-t)/1000|0,'s',await p.evaluate(()=>[jeu.sv.leger,jeu.S.mode,jeu.rd.info.memory.textures,localStorage.getItem('fer_ch')].join(' ')))};
+await p.evaluate(()=>localStorage.clear());await f('normal');await p.waitForTimeout(3500);console.log('compteur',await p.evaluate(()=>localStorage.getItem('fer_ch')));
+await p.evaluate(()=>localStorage.setItem('fer_ch',1));await f('après échec');await p.click('#bj');await p.waitForTimeout(3000);await p.screenshot({path:'out/o.png'});console.log(await p.evaluate(()=>jeu.S.mode));
+await p.waitForTimeout(3000);await f('relance');for(const k of[3,5,8,10])console.log('zone',k,await p.evaluate(async k=>{jeu.sv.k=k;await jeu.lancer();for(let i=0;i<60;i++)jeu.pas(1/60);jeu.image(1/60);return jeu.cat+' '+jeu.S.mode},k))}
