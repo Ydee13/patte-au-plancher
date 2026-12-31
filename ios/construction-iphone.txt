@@ -1,0 +1,15 @@
+
+RegisterExecutionPolicyException /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app
+
+Validate /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App
+    builtin-validationUtility /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App
+    /usr/bin/touch -c /Users/runner/work/patte-au-plancher/patte-au-plancher/ios/App/build2/Build/Products/Release-iphoneos/App.app
+
+** BUILD SUCCEEDED **
+
