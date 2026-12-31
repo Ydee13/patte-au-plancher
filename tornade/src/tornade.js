@@ -5,7 +5,7 @@ export function tornade(scene,Q,bois){
  const u={...U,force:{value:1},opa:{value:1}};
  const PAS=Q>2?48:Q>1?34:20;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:u,vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
- fragmentShader:G_COM+`varying vec3 vW;uniform vec3 sun;uniform float force,opa;
+ fragmentShader:G_COM+`varying vec3 vW;uniform float force,opa;
  vec2 axe(float h){float k=h/200.;return vec2(sin(h*.011-t*.35)*7.+sin(h*.023+t*.6)*3.,cos(h*.013+t*.28)*6.)*smoothstep(0.,.35,k)+vec2(-40.,20.)*k*k*(.8+.2*sin(t*.12));}
  float ray(float h){float k=h/200.;return tor.w*(.86+.95*k+.30*exp(-h*.05)+3.4*k*k*k+2.6*pow(k,8.));}
  vec4 dens3(vec3 p){float h=p.y;vec2 c=p.xz-axe(h);float l=length(c);float R0=ray(h);float a=atan(c.y,c.x)*.159155;
