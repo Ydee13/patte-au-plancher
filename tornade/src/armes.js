@@ -1,13 +1,13 @@
 // Armes : modèles et réglages
 export const ARMES=[
- {id:'mg',n:'Mitrailleuse',s:0,e:'Rapide et précise',deg:6,cad:10,vit:230,dis:.012,tr:[6,.030,[5,3.2,1]],ch:.036},
- {id:'pompe',n:'Fusil lourd',s:0,e:'Dévastateur de près',deg:6.5,cad:1.7,vit:190,dis:.075,nb:9,tr:[3.4,.034,[5,2.6,.8]],ch:.16},
- {id:'gat',n:'Rotative',s:0,e:'Crache sans arrêt, chauffe vite',deg:4.6,cad:22,vit:240,dis:.024,tr:[5,.026,[5,3.8,1.6]],ch:.030},
- {id:'canon',n:'Canon de 40',s:0,e:'Obus explosifs, lent',deg:34,cad:1.5,vit:150,dis:.008,ray:3.4,tr:[3,.12,[6,2.4,.5]],ch:.20},
- {id:'roq',n:'Roquettes',s:1,e:'Trois roquettes qui suivent la cible',deg:42,cd:4.2,salve:3,vit:62,ray:5,sui:2.6},
- {id:'mines',n:'Mines',s:1,e:'Lâchées derrière toi',deg:85,cd:3.4,ray:6.5},
- {id:'feu',n:'Lance-flammes',s:1,e:'Brûle tout ce qui est proche',deg:3.6,cad:24,ch:.017},
- {id:'mor',n:'Mortier',s:1,e:'Obus en cloche, énorme explosion',deg:120,cd:5.5,ray:9.5,vit:44}];
+ {id:'mg',n:'Mitrailleuse',c:'MITR.',s:0,e:'Rapide et précise',deg:6,cad:10,vit:230,dis:.012,tr:[6,.030,[5,3.2,1]],ch:.036},
+ {id:'pompe',n:'Fusil lourd',c:'FUSIL',s:0,e:'Dévastateur de près',deg:6.5,cad:1.7,vit:190,dis:.075,nb:9,tr:[3.4,.034,[5,2.6,.8]],ch:.16},
+ {id:'gat',n:'Rotative',c:'GATLING',s:0,e:'Crache sans arrêt, chauffe vite',deg:4.6,cad:22,vit:240,dis:.024,tr:[5,.026,[5,3.8,1.6]],ch:.030},
+ {id:'canon',n:'Canon de 40',c:'CANON',s:0,e:'Obus explosifs, lent',deg:34,cad:1.5,vit:150,dis:.008,ray:3.4,tr:[3,.12,[6,2.4,.5]],ch:.20},
+ {id:'roq',n:'Roquettes',c:'ROQUET.',s:1,e:'Trois roquettes qui suivent la cible',deg:42,cd:4.2,salve:3,vit:62,ray:5,sui:2.6},
+ {id:'mines',n:'Mines',c:'MINES',s:1,e:'Lâchées derrière toi',deg:85,cd:3.4,ray:6.5},
+ {id:'feu',n:'Lance-flammes',c:'FLAMME',s:1,e:'Brûle tout ce qui est proche',deg:3.6,cad:24,ch:.017},
+ {id:'mor',n:'Mortier',c:'MORTIER',s:1,e:'Obus en cloche, énorme explosion',deg:120,cd:5.5,ray:9.5,vit:44}];
 export const PXA=[0,14,22,34,0,12,20,32];
 export function armurerie({lot,maille}){
  const F={
