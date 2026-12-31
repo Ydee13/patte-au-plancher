@@ -5,21 +5,21 @@ export const SUN=new THREE.Vector3(.80,.36,.30).normalize();
 export const R=z=>26*Math.sin(z*.0061)+38*Math.sin(z*.0019+.4)-14.8;
 export const dR=z=>.1586*Math.cos(z*.0061)+.0722*Math.cos(z*.0019+.4);
 /** réglages du décor partagés entre les calculs et la carte graphique */
-export const E={fin:new THREE.Vector2(1e6,0),orn:1,fiss:Array.from({length:6},()=>new THREE.Vector4(-1e6,2.4,1,0)),gouf:-1e6};
+export const E={fin:new THREE.Vector2(1e6,0),orn:1,fiss:Array.from({length:6},()=>new THREE.Vector4(-1e6,2.4,1,0)),gouf:-1e6,gd:1};
 export const H=(x,z)=>E.fin.y*sm(E.fin.x-280,E.fin.x-40,z)+1.5*Math.sin(x*.011+1)*Math.sin(z*.013)+2.4*Math.sin(z*.0052+x*.003);
 export const prof=d=>{const a=Math.abs(d),g=(m,w)=>Math.exp(-(((a-m)/w)**2));return E.orn*(-.17*g(.82,.30)+.05*g(0,.5)+.24*g(3.7,.55))+.12*sm(3.4,4.6,a)};
 const jag=x=>1.1*Math.sin(x*1.3)+.6*Math.sin(x*3.1+1);
-export const creu=(x,z)=>{const d=x-R(z);let c=0,b=0;for(const f of E.fiss)if(f.w>.01){const w=f.y*f.w;c=Math.max(c,38*(1-sm(w*.55,w,Math.abs(z-f.x+jag(x+f.x)))) *sm(-.5,.2,f.z*d));const q=z-f.x;if(Math.abs(q)<w+11)b+=f.w*sm(-.3,1.2,f.z*d)*(q<0?1.1*sm(-w-10,-w,q):-1.7*(1-sm(w,w+10,q)))}if(c<1)c+=b;const g=E.gouf+3*jag(x*.35)+jag(x);const e=70*(1-sm(g-5,g,z));return e>.01?Math.max(c,e):c};
+export const creu=(x,z)=>{const d=x-R(z);let c=0,b=0;for(const f of E.fiss)if(f.w>.01){const w=f.y*f.w;c=Math.max(c,38*(1-sm(w*.55,w,Math.abs(z-f.x+jag(x+f.x)))) *sm(-.5,.2,f.z*d));const q=z-f.x;if(Math.abs(q)<w+11)b+=f.w*sm(-.3,1.2,f.z*d)*(q<0?1.1*sm(-w-10,-w,q):-1.7*(1-sm(w,w+10,q)))}if(c<1)c+=b;const g=E.gouf+3*jag(x*.35)+jag(x);const e=70*(1-sm(g-5,g,z*E.gd));return e>.01?Math.max(c,e):c};
 export const sol0=(x,z)=>H(x,z)+prof((x-R(z))*Math.cos(Math.atan(dR(z))));
 export const sol=(x,z)=>sol0(x,z)-(E.gouf>-1e5||E.fiss[0].x>-1e5?creu(x,z):0);
-export const U={t:{value:0},cam:{value:new THREE.Vector3()},tor:{value:new THREE.Vector4(0,0,300,20)},eclair:{value:new THREE.Vector4()},vent:{value:1},camion:{value:new THREE.Vector4(0,0,0,0)},pads:{value:[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]},bruit:{value:null},dens:{value:.0021},th:{value:0},fin:{value:E.fin},fiss:{value:E.fiss},gouf:{value:-1e6},front:{value:new THREE.Vector4(0,1,-1e6,30)},mt:{value:new THREE.Vector4(1,.17,0,0)},sun:{value:SUN.clone()},swk:{value:1},azB:{value:new THREE.Vector2(.93,.37)},volc:{value:new THREE.Vector4(0,1,0,0)},
+export const U={t:{value:0},cam:{value:new THREE.Vector3()},tor:{value:new THREE.Vector4(0,0,300,20)},eclair:{value:new THREE.Vector4()},vent:{value:1},camion:{value:new THREE.Vector4(0,0,0,0)},pads:{value:[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]},bruit:{value:null},dens:{value:.0021},th:{value:0},fin:{value:E.fin},fiss:{value:E.fiss},gouf:{value:-1e6},gd:{value:1},voile:{value:0},voC:{value:new THREE.Color(.40,.385,.36)},front:{value:new THREE.Vector4(0,1,-1e6,30)},mt:{value:new THREE.Vector4(1,.17,0,0)},sun:{value:SUN.clone()},swk:{value:1},azB:{value:new THREE.Vector2(.93,.37)},volc:{value:new THREE.Vector4(0,1,0,0)},
  hzA:{value:new THREE.Color()},hzB:{value:new THREE.Color()},hzC:{value:new THREE.Color()},nuA:{value:new THREE.Color()},nuB:{value:new THREE.Color()},nuC:{value:new THREE.Color()},pouc:{value:new THREE.Color()},vegA:{value:new THREE.Color(1,1,1)},vegK:{value:new THREE.Vector2(0,1)}};
 const G_COM=`
-uniform float t;uniform vec3 cam;uniform vec4 tor;uniform vec4 eclair;uniform float vent;uniform vec4 camion;uniform vec3 pads[4];uniform sampler2D bruit;uniform float dens;uniform float th;uniform vec2 fin;uniform vec4 fiss[6];uniform float gouf;uniform vec4 front;uniform vec4 mt;uniform float swk;uniform vec2 azB;uniform vec4 volc;uniform vec3 hzA,hzB,hzC,nuA,nuB,nuC,pouc;
+uniform float t;uniform vec3 cam;uniform vec4 tor;uniform vec4 eclair;uniform float vent;uniform vec4 camion;uniform vec3 pads[4];uniform sampler2D bruit;uniform float dens;uniform float th;uniform vec2 fin;uniform vec4 fiss[6];uniform float gouf,gd,voile;uniform vec3 voC;uniform vec4 front;uniform vec4 mt;uniform float swk;uniform vec2 azB;uniform vec4 volc;uniform vec3 hzA,hzB,hzC,nuA,nuB,nuC,pouc;
 float Rz(float z){return 26.*sin(z*.0061)+38.*sin(z*.0019+.4)-14.8;}
 float dRz(float z){return .1586*cos(z*.0061)+.0722*cos(z*.0019+.4);}
 float jag(float x){return 1.1*sin(x*1.3)+.6*sin(x*3.1+1.);}
-float creu(vec2 p){float d=p.x-Rz(p.y);float c=0.,b=0.;for(int i=0;i<6;i++)if(fiss[i].w>.01){float w=fiss[i].y*fiss[i].w;c=max(c,38.*(1.-smoothstep(w*.55,w,abs(p.y-fiss[i].x+jag(p.x+fiss[i].x))))*smoothstep(-.5,.2,fiss[i].z*d));float q=p.y-fiss[i].x;if(abs(q)<w+11.)b+=fiss[i].w*smoothstep(-.3,1.2,fiss[i].z*d)*(q<0.?1.1*smoothstep(-w-10.,-w,q):-1.7*(1.-smoothstep(w,w+10.,q)));}if(c<1.)c+=b;float g=gouf+3.*jag(p.x*.35)+jag(p.x);float e=70.*(1.-smoothstep(g-5.,g,p.y));return e>.01?max(c,e):c;}
+float creu(vec2 p){float d=p.x-Rz(p.y);float c=0.,b=0.;for(int i=0;i<6;i++)if(fiss[i].w>.01){float w=fiss[i].y*fiss[i].w;c=max(c,38.*(1.-smoothstep(w*.55,w,abs(p.y-fiss[i].x+jag(p.x+fiss[i].x))))*smoothstep(-.5,.2,fiss[i].z*d));float q=p.y-fiss[i].x;if(abs(q)<w+11.)b+=fiss[i].w*smoothstep(-.3,1.2,fiss[i].z*d)*(q<0.?1.1*smoothstep(-w-10.,-w,q):-1.7*(1.-smoothstep(w,w+10.,q)));}if(c<1.)c+=b;float g=gouf+3.*jag(p.x*.35)+jag(p.x);float e=70.*(1.-smoothstep(g-5.,g,p.y*gd));return e>.01?max(c,e):c;}
 float Hh(vec2 p){return fin.y*smoothstep(fin.x-280.,fin.x-40.,p.y)+1.5*sin(p.x*.011+1.)*sin(p.y*.013)+2.4*sin(p.y*.0052+p.x*.003);}
 float dRoute(vec2 p){float k=dRz(p.y);return (p.x-Rz(p.y))/sqrt(1.+k*k);}
 float gs(float a,float m,float w){a=(a-m)/w;return exp(-a*a);}
@@ -36,9 +36,10 @@ C.fog_vertex='#ifdef USE_FOG\nvec4 fw_=vec4(transformed,1.);\n#ifdef USE_INSTANC
 C.fog_pars_fragment='#ifdef USE_FOG\nvarying vec3 vFW;\n'+G_COM+'\n#endif';
 C.fog_fragment=`#ifdef USE_FOG
 vec3 fd=vFW-cameraPosition;float fl=length(fd);float nh=exp(-max(0.,vFW.y-2.)*.012);
-float dT=th<.5?length(vFW.xz-tor.xy):max(0.,dF(vFW.xz))*2.6+30.;float pou=th>2.5&&th<3.5?exp(-max(0.,vFW.z-gouf)*.05)*.6*step(-1e5,gouf):exp(-dT*.016)*.9;
+float dT=th<.5?length(vFW.xz-tor.xy):max(0.,dF(vFW.xz))*2.6+30.;float pou=th>2.5&&th<3.5?exp(-max(0.,vFW.z*gd-gouf)*.05)*.6*step(-1e5,gouf):exp(-dT*.016)*.9;
 float ff=1.-exp(-fl*dens*(.55+.6*nh)*(1.+1.2*pou));gl_FragColor.rgb=mix(gl_FragColor.rgb,horizon(fd),ff);
 gl_FragColor.rgb=mix(gl_FragColor.rgb,pouc,clamp(pou*nh*smoothstep(4.,90.,fl),0.,.85));
+if(voile>.001)gl_FragColor.rgb=mix(gl_FragColor.rgb,voC,(1.-exp(-fl*voile*voile*.075))*min(1.,voile*1.6));
 if(th>2.5&&th<3.5)gl_FragColor.rgb*=mix(1.,.07+.93*smoothstep(-20.,-1.5,vFW.y-Hh(vFW.xz)),exp(-fl*.0042));
 #endif`;
 /** branche les réglages communs + modifications sur un matériau */
@@ -52,7 +53,7 @@ export async function monde(scene,Q){
  const [bruit,terre,terreN,champ,ble]=await Promise.all([tex('bruit.png'),tex('terre.jpg',1),tex('terre_n.jpg'),tex('champ.jpg',1),tex('ble.webp',1)]);U.bruit.value=bruit;
  // ---- sol
  const lig=(pts)=>{const r=[];for(const[a,b,n]of pts)for(let i=0;i<n;i++)r.push(a+(b-a)*i/n);r.push(pts[pts.length-1][1]);return r};
- const xs=lig([[-1500,-300,6],[-300,-60,10],[-60,-12,12],[-12,-5,10],[-5,5,Q>1?70:40],[5,12,10],[12,60,12],[60,300,10],[300,1500,6]]),zs=lig([[-1400,-300,7],[-300,-60,14],[-60,-16,24],[-16,40,Q>1?230:130],[40,110,110],[110,300,50],[300,1600,14]]);
+ const xs=lig([[-1500,-430,5],[-430,-60,Q>1?24:12],[-60,-12,12],[-12,-5,10],[-5,5,Q>1?70:40],[5,12,10],[12,60,12],[60,430,Q>1?24:12],[430,1500,5]]),zs=lig([[-1500,-300,10],[-300,-110,30],[-110,-16,60],[-16,40,Q>1?230:130],[40,110,110],[110,300,50],[300,1600,14]]);
  const P=[],I=[];for(const z of zs)for(const x of xs)P.push(x,0,z);const n=xs.length;for(let j=0;j<zs.length-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i;I.push(a,a+n,a+1,a+1,a+n,a+n+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((v,i)=>i%3===1?1:0),3));g.setIndex(I);
  const uZ={value:0},T={terre:{value:terre},terreN:{value:terreN},champ:{value:champ},uZ};
@@ -98,5 +99,5 @@ export async function monde(scene,Q){
    vec3 som=nuA,cla=mix(nuB,nuC,coteS);vec3 cl=mix(som,cla,br*br*.9+.05);cl*=1.-.55*exp(-l*l/(260.*260.))*swk;if(volc.w>0.){float vv=max(0.,dot(d,normalize(volc.xzy+1e-4)));cl+=vec3(.62,.13,.03)*pow(vv,9.)*(.12+.9*k*k)*volc.w;}cl+=hzB*vec3(.10,.07,.05)*coteS*smoothstep(.45,.05,y);
    float bande=smoothstep(.015,.17,y+(k-.5)*.075-.03*coteS);vec3 col=mix(hz,cl,bande);
    vec3 ed=normalize(eclair.xyz+1e-4);col+=eclair.w*(vec3(.55,.62,.85)*pow(max(0.,dot(d,ed)),18.)*(.35+k)*2.2+vec3(.05,.055,.07));
-   gl_FragColor=vec4(col,1.);}`}));ciel.frustumCulled=false;ciel.renderOrder=-5;scene.add(ciel);
+   col=mix(col,voC,min(1.,voile*1.35)*min(1.,voile*1.35));gl_FragColor=vec4(col,1.);}`}));ciel.frustumCulled=false;ciel.renderOrder=-5;scene.add(ciel);
  return{maj(cam){uZ.value=Math.round(cam.z/.25)*.25},T,brins,cartesB,sol,ciel,bruit,alleger(){for(const g of herbes)g.instanceCount=Math.max(700,g.instanceCount*.72|0)}}}

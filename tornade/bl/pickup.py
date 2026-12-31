@@ -1,4 +1,5 @@
-import bpy,bmesh,math,sys
+import bpy,bmesh,math,sys,os
+VAR=os.environ.get('VAR','')
 from mathutils import Vector,Matrix
 S2=(1,-1);pi=math.pi
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;col=sc.collection
@@ -116,7 +117,7 @@ def cab():
     f+=[tuple(range(n))[::-1],tuple(range((len(Z)-1)*n,len(Z)*n))];return fin(msh(v,f),P)
 def poly(P2,ax,a,b):
     n=len(P2);g=(lambda u,w,t:(t,u,w)) if ax=='x' else (lambda u,w,t:(u,t,w));v=[g(u,w,t) for t in(a,b) for u,w in P2];o=fin(msh(v,[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]),BK);return o
-cb=cab();inn=loft([(-.50,.64,.52,.60,1.70,5),(.56,.64,.52,.60,1.70,5)],BK,36)
+M0=len(OB);cb=cab();inn=loft([(-.50,.64,.52,.60,1.70,5),(.56,.64,.52,.60,1.70,5)],BK,36)
 cut(cb,inn)
 for k in S2:cut(cb,poly([(k*.035,1.285),(k*.545,1.27),(k*.50,1.56),(k*.44,1.60),(k*.035,1.615)],'y',-.9,-.05))
 cut(cb,poly([(-.33,1.32),(.33,1.32),(.30,1.55),(-.30,1.55)],'y',.3,.9))
@@ -132,14 +133,36 @@ vit([(-.34,.60,1.31),(.34,.60,1.31),(.31,.575,1.56),(-.31,.575,1.56)])
 tube([(-.60,-.37,1.60),(-.35,-.43,1.635),(0,-.45,1.645),(.35,-.43,1.635),(.60,-.37,1.60)],.016,P,8);tube([(0,-.565,1.27),(0,-.385,1.62)],.016,P,6)
 # intérieur
 bx((1.15,.35,.5),(0,.36,.86),WD,bev=.06);bx((1.2,.16,.2),(0,-.44,1.14),PR,bev=.05);tour([(.16,-.008),(.175,.0),(.16,.008)],BK,(-.32,-.24,1.18),'Y',24)
-# benne
-bx((1.30,1.52,.06),(0,1.36,.62),WD,bev=.01)
-for k in S2:
-    bx((.045,1.54,.46),(k*.665,1.36,.84),P,bev=.012);tube([(k*.672,.60,1.085),(k*.672,2.14,1.085)],.030,P,8)
-    for y in(.72,1.36,2.02):bx((.03,.07,.44),(k*.695,y,.84),PR,bev=.01)
-bx((1.33,.045,.46),(0,.60,.84),P,bev=.012);bx((1.33,.045,.46),(0,2.13,.84),PR,(.04,0,0),.012)
-for z in(.74,.86,.98):bx((1.2,.02,.025),(0,2.162,z),P,bev=.006)
-hb=bx((.62,.42,.36),(-.22,1.0,.84),HY,(0,0,.12),.05);hb=bx((.42,.62,.34),(.30,1.45,.83),HY,(0,0,-.08),.05);tour([(.0,.65),(.15,.65),(.16,.67),(.16,1.05),(.15,1.07),(0,1.07)],PR,(-.38,1.62,0),'Z',18)
+if VAR=='coupe':
+    for o in OB[M0:]:
+        for v in o.data.vertices:
+            if v.co.z>1.2:v.co.z=1.2+(v.co.z-1.2)*.66
+    f=loft([(.34,.735,.60,.46,1.555,3.6),(.62,.75,.62,.44,1.535,3.5),(1.0,.755,.64,.42,1.45,3.3),(1.4,.74,.64,.42,1.29,3.1),(1.78,.70,.61,.43,1.11,3.0),(2.04,.62,.55,.46,.96,2.9),(2.17,.48,.44,.52,.84,2.8)],P,48);lisse(f)
+    for k in S2:
+        fin(msh([(k*.04,.86,1.512),(k*.36,.86,1.492),(k*.36,1.36,1.318),(k*.04,1.36,1.338)],[(0,1,2,3)]),GL,False);tube([(k*.03,.85,1.515),(k*.37,.85,1.495),(k*.37,1.37,1.318),(k*.03,1.37,1.338)],.010,CH,6,True)
+        tube([(k*.752,.62,1.02),(k*.752,1.1,1.0),(k*.735,1.6,.94),(k*.66,2.03,.84)],.009,CH,6)
+        for q in range(4):bx((.20,.05,.012),(k*.14+(q-1.5)*0,1.52+q*.075,1.262-q*.034),BK,(-.42,0,0),.004)
+        tour([(.032,-.16),(.040,-.16),(.040,.10),(.032,.10)],CH,(k*.36,2.26,.40),'Y',16)
+    tube([(0,.62,1.555),(0,1.0,1.462),(0,1.4,1.302),(0,1.78,1.122),(0,2.04,.972)],.013,CH,8)
+elif VAR=='fourgon':
+    f=loft([(.36,.735,.60,.46,1.775,4.4),(.56,.785,.69,.45,1.90,4.6),(.80,.80,.72,.45,1.945,5),(1.5,.805,.725,.45,1.95,5),(1.98,.795,.71,.45,1.92,4.8),(2.12,.765,.68,.47,1.86,4.6),(2.165,.70,.62,.52,1.78,4.2)],P,60);lisse(f)
+    for k in S2:
+        for z in(1.13,1.20):tube([(k*.80,.62,z),(k*.808,1.4,z),(k*.795,2.05,z)],.010,CH if z<1.15 else PR,6)
+        tube([(k*.775,.70,1.32),(k*.785,1.35,1.32),(k*.775,2.0,1.32),(k*.748,2.0,1.72),(k*.752,1.35,1.72),(k*.745,.70,1.72)],.009,BK,5,True)
+        fin(msh([(k*.07,2.215,1.36),(k*.42,2.200,1.36),(k*.40,2.178,1.62),(k*.07,2.196,1.62)],[(0,1,2,3)]),GL,False);tube([(k*.05,2.212,1.34),(k*.44,2.196,1.34),(k*.42,2.172,1.64),(k*.05,2.190,1.64)],.013,CH,6,True);bx((.10,.03,.03),(k*.09,2.19,1.10),CH)
+        tube([(k*.56,.50,1.93),(k*.58,.56,2.03),(k*.58,1.96,2.05),(k*.56,2.02,1.95)],.016,DK,8)
+        for y in(.78,1.26,1.74):bx((.03,.03,.09),(k*.58,y,1.985),DK,bev=.004)
+        for z in(.72,.95):bx((.05,.10,.05),(k*.67,2.165,z),CH)
+    for y in(.64,.92,1.20,1.48,1.76):tube([(-.58,y,2.04),(.58,y,2.04)],.013,DK,7)
+    bx((.62,.42,.20),(-.10,1.05,2.15),HY,(0,0,.1),.04);bx((.34,.52,.16),(.32,1.45,2.13),PR,(0,0,-.1),.04);tube([(0,2.175,.56),(0,2.178,1.2),(0,2.155,1.76)],.008,BK,5)
+else:
+    bx((1.30,1.52,.06),(0,1.36,.62),WD,bev=.01)
+    for k in S2:
+        bx((.045,1.54,.46),(k*.665,1.36,.84),P,bev=.012);tube([(k*.672,.60,1.085),(k*.672,2.14,1.085)],.030,P,8)
+        for y in(.72,1.36,2.02):bx((.03,.07,.44),(k*.695,y,.84),PR,bev=.01)
+    bx((1.33,.045,.46),(0,.60,.84),P,bev=.012);bx((1.33,.045,.46),(0,2.13,.84),PR,(.04,0,0),.012)
+    for z in(.74,.86,.98):bx((1.2,.02,.025),(0,2.162,z),P,bev=.006)
+    hb=bx((.62,.42,.36),(-.22,1.0,.84),HY,(0,0,.12),.05);hb=bx((.42,.62,.34),(.30,1.45,.83),HY,(0,0,-.08),.05);tour([(.0,.65),(.15,.65),(.16,.67),(.16,1.05),(.15,1.07),(0,1.07)],PR,(-.38,1.62,0),'Z',18)
 # phares sur les ailes
 for k in S2:
     p=(k*.60,-1.98,.98);tour([(0,.26),(.05,.24),(.10,.15),(.125,.03),(.128,-.02),(.118,-.03)],P,p,'Y',26);tour([(.128,-.02),(.142,-.03),(.142,-.05),(.118,-.055),(.112,-.03)],CH,p,'Y',26);tour([(.116,-.035),(.09,-.055),(0,-.066)],LP,p,'Y',22);bx((.05,.10,.12),(k*.58,-1.90,.86),P,bev=.015)
@@ -185,7 +208,8 @@ def cuire(o,T,nom):
             N=M.node_tree.nodes;t=N.get('IMG') or N.new('ShaderNodeTexImage');t.name='IMG';t.image=im;N.active=t
             if 'c' in M:e=next(x for x in N if x.type=='EMISSION');src=N[M['c']].outputs[2] if quoi=='c' else N[M['g']].outputs[0];M.node_tree.links.new(src,e.inputs[0])
         bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.bake(type='EMIT');im.filepath_raw=f'/home/claude/tor/tex/{nom}_{quoi}.png';im.file_format='PNG';im.save()
-cuire(C,2048,'pick');cuire(W,512,'roue')
+N_={'':'pick','fourgon':'four','coupe':'coup'}[VAR];cuire(C,2048,N_)
+if not VAR:cuire(W,512,'roue')
 # export : 3 matériaux
 def simple(n,**k):M=bpy.data.materials.new(n);M.use_nodes=True;return M
 A=simple('atlas');B_=simple('atlasroue')
@@ -193,5 +217,5 @@ for o,m in((C,A),(W,B_)):
     for s in o.material_slots:
         if s.material.name in('verre','phare','feu'):s.material=simple('_'+s.material.name)
         else:s.material=m
-W.location=(0,0,0);bpy.ops.object.select_all(action='SELECT');bpy.ops.export_scene.gltf(filepath='/home/claude/tor/tex/pickup.glb',export_format='GLB',use_selection=True,export_materials='EXPORT',export_yup=True)
-bpy.ops.wm.save_as_mainfile(filepath='/home/claude/tor/out/pickup.blend')
+W.location=(0,0,0);bpy.ops.object.select_all(action='SELECT');bpy.ops.export_scene.gltf(filepath='/home/claude/tor/tex/'+{'':'pickup','fourgon':'fourgon','coupe':'coupe'}[VAR]+'.glb',export_format='GLB',use_selection=True,export_materials='EXPORT',export_yup=True)
+bpy.ops.wm.save_as_mainfile(filepath='/home/claude/tor/out/pickup'+VAR+'.blend')
