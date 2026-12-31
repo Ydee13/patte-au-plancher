@@ -1,0 +1,2 @@
+cd /home/claude/tor; mkdir -p site/tex site/ui; npx esbuild src/jeu.js --bundle --minify --format=iife --target=es2020 --outfile=site/jeu.js 2>&1 | grep -v "^$" ; cp index.html site/; cp tex/{ble.webp,bois.jpg,bruit.png,champ.jpg,beton.jpg,terre.jpg,terre_n.jpg,pick_c.webp,pick_g.webp,roue_c.webp,roue_g.webp,pickup.glb} site/tex/
+cp node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2 site/ui/it5.woff2; cp node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2 site/ui/it8.woff2; du -sh site
