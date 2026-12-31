@@ -1,0 +1,3 @@
+const auto=require('fs').readFileSync('c1.js','utf8').match(/const auto=`(.*?)`;/s)[1];
+module.exports=async({p,av,S})=>{for(const c of(process.env.C||'1234').split('').map(Number)){await p.evaluate(c=>jeu.menu(c),c);await av(2);await S('c'+c+'a');await p.evaluate(()=>jeu.lancer(1));await av(9,auto);await p.evaluate(()=>{jeu.S.G=24;jeu.P.sante=100});await av(.4,auto);await S('c'+c+'c');
+await p.evaluate(()=>{jeu.S.G=3.5;jeu.K.f=1});for(let i=0;i<30;i++){await av(.05,auto);if(await p.evaluate(()=>jeu.S.mode==='pris'))break}await p.evaluate(()=>{jeu.K.f=0});await av(.7);await S('c'+c+'e');await av(.9);await S('c'+c+'f')}}

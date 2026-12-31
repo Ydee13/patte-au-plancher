@@ -59,3 +59,23 @@ for u,z in L:
 im=im.resize((W,H),Image.LANCZOS);q=np.asarray(im).astype(float);y=np.linspace(0,1,H)[:,None,None];q[...,:3]*=1.08-.72*y**1.6
 Image.fromarray(np.clip(q,0,255).astype('u1')).save(O+'ble.webp',quality=86,alpha_quality=90)
 n=512;b=eq(fbm(n,3,300,8,.58));f=eq(fbm(n,40,310,4,.6));cr=np.clip(1-np.abs(fbm(n,4,320,6,.55))*26,0,1);c=np.array([.40,.375,.335])*(.72+.5*b[...,None])*(.88+.22*f[...,None]);c*=1-.45*cr[...,None]*(b[...,None]>.4);y=np.mgrid[0:n,0:n][0]/n;c*=(1-.35*(np.abs((y*4)%1-.5)>.485))[...,None];sv(c**(1/1.35),'beton.jpg')
+# --- matières des autres catastrophes
+n=1024
+def ao_(h,s=8,k=2.4):
+    F_=np.fft.rfft2(h);ky=np.fft.fftfreq(n)[:,None];kx=np.fft.rfftfreq(n)[None];return np.clip(.66+(h-np.fft.irfft2(F_*np.exp(-2*(np.pi*s)**2*(kx**2+ky**2)),s=(n,n)))*k,.15,1)[...,None]
+def mat(nom,h,c,kn=8,q=84):
+    h=N1(h);sv(c**(1/1.5),nom+'.jpg',q);a=normal(h,kn);a[...,2]=h;sv(a,nom+'_n.jpg',86)
+# asphalte fissuré
+d1,d2,i_=cell(n,150,21);D1,D2,_=cell(n,7,22);gr=np.clip(1-d1*1.5,0,1);ck=1-np.clip((D2-D1+.10*fbm(n,18,400,5))*16,0,1);ck*=eq(fbm(n,4,410,4))>.45;h=gr*.35+fbm(n,30,420,5)*.12-ck*.8;t=eq(fbm(n,4,430,7))[...,None];c=np.array([.085,.082,.078])*(1-t)+np.array([.20,.19,.175])*t;c=c*(.75+.5*(i_*gr)[...,None])*(1-.8*ck[...,None]);mat('asphalte',h,c,5)
+# neige : creux, croûte, scintillement
+h=fbm(n,3,500,7,.5)+.35*np.clip(fbm(n,22,510,5),-1,.25);t=N1(h)[...,None];c=(np.array([.62,.70,.82])*(1-t)+np.array([.95,.96,.98])*t)*ao_(N1(h),14,1.2)**.5;mat('neige',h,c,7)
+# sable humide, rides
+rid=np.sin((np.mgrid[0:n,0:n][1]/n*34+fbm(n,4,520,5)*1.4)*2*np.pi);e1,e2,ie=cell(n,60,23);co=np.clip(1-e1*2.2,0,1)*(ie>.86);h=.5*rid*.22+fbm(n,5,530,7)*.5+co*.5;t=eq(fbm(n,5,540,7))[...,None];c=(np.array([.30,.24,.17])*(1-t)+np.array([.56,.47,.35])*t)*ao_(N1(h),7,1.8)+co[...,None]*.15;mat('sable',h,c,6)
+# roche volcanique : scories
+d1,d2,i_=cell(n,26,24);e1,e2,ie=cell(n,70,25);h=np.clip(1-d1*1.2+.4*fbm(n,20,550,5),0,1)*.7+np.clip(1-e1*1.4,0,1)*.4*(ie>.4)+fbm(n,5,560,6)*.5;t=eq(fbm(n,6,570,7))[...,None];c=(np.array([.030,.027,.026])*(1-t)+np.array([.125,.105,.092])*t)*ao_(N1(h),9,2.6)*(.7+.6*i_[...,None]);mat('scorie',h,c,9)
+# façade : une rangée de fenêtres
+W,H=1024,256;im=Image.new('RGB',(W,H),(150,140,126));d=ImageDraw.Draw(im);r=np.random.default_rng(5)
+for i in range(6):
+    x=i*W/6+30;w=W/6-60;d.rectangle([x-9,34,x+w+9,212],fill=(96,88,78));g=int(r.integers(22,60));d.rectangle([x,42,x+w,204],fill=(g,g+6,g+10));d.polygon([(x,42),(x+w*.8,42),(x+w*.2,204),(x,204)],fill=(g+26,g+32,g+36));d.rectangle([x+w/2-3,42,x+w/2+3,204],fill=(120,112,100));d.rectangle([x-14,206,x+w+14,220],fill=(172,162,146))
+    if r.random()<.3:d.polygon([(x+w*.3,80),(x+w*.7,60),(x+w*.8,140),(x+w*.45,170),(x+w*.2,120)],fill=(8,8,9))
+d.rectangle([0,238,W,256],fill=(112,104,92));q=np.asarray(im)/255.;b=np.asarray(Image.fromarray((eq(fbm(1024,4,580,8,.6,ax=2,ay=.6))*255).astype('u1')).resize((W,H)))/255.;q=q*(.62+.55*b[...,None]);sv(q,'facade.jpg',86)

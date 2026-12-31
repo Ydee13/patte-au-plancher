@@ -1,0 +1,1 @@
+module.exports=async({p,av})=>{await p.evaluate(()=>{for(const i of['men','hud','msg'])document.getElementById(i).style.visibility='hidden'});for(let c=0;c<5;c++){await p.evaluate(c=>jeu.menu(c),c);await av(4);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>{jeu.image(1/60);r()})));await p.screenshot({path:`out/v${c}.png`,timeout:100000})}}
