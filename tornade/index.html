@@ -39,4 +39,5 @@
 <section id="pau" class="pan"><div class="col"><h2>Pause</h2><button id="pc" class="pri">Reprendre</button><button id="pr2">Recommencer</button><button data-son></button><button id="pq">Quitter</button></div></section>
 <section id="fin" class="pan"><div class="col"><h2 id="ft"></h2><p id="fs"></p><div id="fe"></div><p id="fd"></p><button id="bs" class="pri"></button><button id="br">Réessayer</button><button data-m>Menu</button></div></section>
 <div id="ch"><p id="ct">La tempête se lève…</p></div>
+<script>(()=>{const m=()=>{const c=document.getElementById('ch');if(!c||c.classList.contains('off'))return;let g=null;try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}document.getElementById('ct').textContent=g?'Le jeu n’a pas pu se charger. Vérifie ta connexion puis recharge la page.':'Cet appareil n’affiche pas la 3D. Essaie avec Chrome à jour.'};addEventListener('error',m);addEventListener('unhandledrejection',m)})()</script>
 <script src="jeu.js"></script></body></html>
