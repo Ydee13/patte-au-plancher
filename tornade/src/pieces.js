@@ -9,7 +9,7 @@ export const PIECES=[
  {id:'boost',n:'Boost',t:['Réservoir d’origine','Bouteille de voiture de rallye','Cuves de camion-citerne','Réservoirs d’avion de chasse'],e:'Le boost dure plus longtemps'},
  {id:'roues',n:'Roues',t:['Pneus usés','Pneus de 4x4','Roues de tracteur','Train d’atterrissage'],e:'Tourne mieux et passe hors de la route'},
  {id:'blindage',n:'Blindage',t:['Tôle rouillée','Pare-buffle de 4x4','Acier de camion blindé','Fuselage d’avion'],e:'Encaisse mieux les chocs'},
- {id:'aero',n:'Aérodynamisme',t:['Aucun','Aileron de voiture de course','Déflecteur de camion','Ailes d’avion'],e:'Résiste à l’aspiration et au vent'}];
+ {id:'aero',n:'Aérodynamisme',t:['Aucun','Aileron de voiture de course','Déflecteur de camion','Ailes d’avion'],e:'Glisse moins dans les virages'}];
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),PI=Math.PI;
 export async function pieces(pk,Q){
  const L=new THREE.TextureLoader(),ch=(n,s)=>L.loadAsync('tex/'+n).then(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;if(s)t.colorSpace=THREE.SRGBColorSpace;return t});const[c,g]=await Promise.all([ch('metal.jpg',1),ch('metal_g.jpg')]);
