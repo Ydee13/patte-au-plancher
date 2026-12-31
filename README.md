@@ -1,20 +1,9 @@
-# Patte au Plancher
+# Avant l’impact
 
 Le jeu : https://angelovds.me/patte-au-plancher/
 
-Jeu de course 3D arcade : 30 circuits, 11 coupes, loopings, drift, objets, 20 pouvoirs, 28 véhicules, 20 pilotes. Seul ou en ligne à 6, au doigt, au clavier ou à la manette.
+Échapper aux catastrophes naturelles. Première catastrophe : la tornade, de EF1 à EF5, au volant d’un vieux pick-up.
 
-| | Téléphone | Clavier | Manette (PS5) |
-|---|---|---|---|
-| Tourner | flèches à l'écran | ← → | stick ou croix |
-| Déraper, figure en l'air | Drift | ↓ | R1 |
-| Lancer l'objet | case objet | Espace | L1 |
-| Pause | Pause | Échap | Options |
+Le jeu de kart « Patte au Plancher » est gardé en entier dans `kart/` : https://angelovds.me/patte-au-plancher/kart/ (et dans la branche `kart`).
 
-## En ligne
-
-Jusqu'à 6 joueurs, avec un code ou en partie rapide ; des robots complètent la grille.
-Les joueurs sont reliés directement entre eux (WebRTC, avec PeerJS pour les présenter) : pas de compte ni de base de données. Le premier du salon le tient, et le suivant prend la relève s'il part.
-
-Les comptes passent par Firebase (Authentication). La sauvegarde du compte demande en plus une Realtime Database, à créer dans la console Firebase.
-Les règles de sécurité sont dans `database.rules.json`, à coller dans la console Firebase : Realtime Database, onglet Règles.
+Three.js (MIT), police Inter Tight (OFL).
